@@ -1,0 +1,13 @@
+# DEADLOCK '26 arena lab — Python dependencies
+#
+# The arena engine, runner, web dashboard and agents are pure standard library
+# (Python 3.12+, tested on 3.13). The only third-party package is pytest, used
+# to run the bundled test suite.
+#
+#   python -m pip install -r requirements.txt
+#   python -m pytest -q DEADLOCK_ARENA_LAB/arena_lab/tests
+#
+pytest>=8.0
+
+# Optional: the Colab notebook cells import google.colab, which is only
+# available inside Google Colab. It is not needed for local use.

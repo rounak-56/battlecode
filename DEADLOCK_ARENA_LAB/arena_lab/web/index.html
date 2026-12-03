@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEADLOCK arena lab</title>
+<style>
+  :root{--bg:#15161b;--panel:#1e2027;--panel2:#262932;--line:#343845;--text:#e8e6e1;--mute:#9a9ca8;--acc:#a8d1f2;--bad:#f4a0a4;--good:#a7e4be;--warn:#f7d299;--viol:#b79af0}
+  @media (prefers-color-scheme: light){:root{--bg:#f3f1ec;--panel:#fff;--panel2:#ece9e2;--line:#d6d2c8;--text:#23252b;--mute:#6a6d78;--acc:#1c6aa8;--bad:#b3363d;--good:#1f7a45;--warn:#9a6a10;--viol:#6b4cc0}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{display:flex;gap:12px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header h1{font-size:16px;margin:0;letter-spacing:.04em}
+  header .sp{flex:1}
+  main{max-width:1280px;margin:0 auto;padding:16px;display:grid;gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+  button,select,input[type=number],input[type=text]{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit}
+  button{cursor:pointer}button:hover{border-color:var(--acc)}
+  button.primary{background:var(--acc);color:#0d1218;border-color:var(--acc);font-weight:600}
+  button:disabled{opacity:.5;cursor:default}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mute);font-weight:500;font-size:12px}
+  .grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+  @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+  .seat{display:grid;grid-template-columns:auto 70px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+  .seat .name{color:var(--mute);font-size:12px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .row label{color:var(--mute);font-size:12px;display:flex;gap:6px;align-items:center}
+  .chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;margin:1px 3px 1px 0;background:var(--panel2);border:1px solid var(--line);cursor:default}
+  .chip.crit{background:var(--bad);color:#1a0c0d;border-color:var(--bad)}
+  .chip.tick{cursor:pointer;border-color:var(--warn)}
+  .hint{color:var(--mute);font-size:12px}
+  .err{color:var(--bad)}.ok{color:var(--good)}
+  .bar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc);width:0}
+  tr.m{cursor:pointer}tr.m:hover{background:var(--panel2)}tr.m.sel{outline:1px solid var(--acc)}
+  .pl{display:inline-block;min-width:22px;text-align:center;border-radius:5px;padding:0 5px;font-weight:600}
+  .p1{background:var(--good);color:#0e1a12}.p2{background:var(--acc);color:#0d1218}.p3{background:var(--warn);color:#201706}.p4{background:var(--bad);color:#1a0c0d}
+  #player{display:none}
+  .playgrid{display:grid;grid-template-columns:minmax(300px,640px) 1fr;gap:16px}
+  @media(max-width:1000px){.playgrid{grid-template-columns:1fr}}
+  canvas{width:100%;height:auto;aspect-ratio:1;background:#202127;border-radius:8px;display:block}
+  .ctl{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .ctl input[type=range]{flex:1;min-width:120px}
+  .tm{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:6px;background:var(--panel2)}
+  .tm b{font-weight:600}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+  .hp{display:inline-block;width:46px;height:6px;background:#0003;border-radius:3px;overflow:hidden;vertical-align:middle;margin:0 6px 0 3px}.hp>i{display:block;height:100%}
+  pre{margin:0;white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
+  .log{max-height:150px;overflow:auto;background:var(--panel2);border-radius:6px;padding:6px 8px}
+  details summary{cursor:pointer;color:var(--mute)}
+  .tabs button.on{border-color:var(--acc);color:var(--acc)}
+  .arena-card{border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--panel2);margin-bottom:8px}
+  .arena-card .top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}
+  .status-pill{font-size:10px;letter-spacing:.05em;border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--mute)}
+  .status-pill.running{color:var(--good);border-color:var(--good)}.status-pill.done{color:var(--acc);border-color:var(--acc)}
+  .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+  .podium-item{border:1px solid var(--line);border-radius:9px;padding:12px;background:var(--panel2);text-align:center;min-width:0}
+  .podium-item.first{border-color:var(--warn);background:linear-gradient(160deg,var(--panel2),rgba(247,210,153,.12))}
+  .podium-rank{font-size:22px;font-weight:800}.podium-name{font-weight:700;overflow-wrap:anywhere;margin:4px 0}.podium-score{font-variant-numeric:tabular-nums;color:var(--mute);font-size:12px}
+
+  /* Visible run status overlay: never leave the user guessing whether Run worked. */
+  .run-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,7,12,.78);backdrop-filter:blur(5px)}
+  .run-overlay.show{display:flex}
+  .run-dialog{position:relative;width:min(460px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 24px 90px #0008}
+  .run-head{display:flex;align-items:center;gap:14px;padding-right:36px}
+  .run-dismiss{position:absolute;top:12px;right:12px;width:30px;height:30px;min-width:0;padding:0;border-radius:50%;font:16px/1 system-ui;color:var(--mute)}
+  .run-dismiss:hover{color:var(--text)}
+  .run-badge{position:fixed;right:18px;bottom:18px;z-index:900;display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:99px;box-shadow:0 12px 34px #0007;font-size:12px;font-weight:600}
+  .run-badge i{width:8px;height:8px;border-radius:50%;background:var(--good);animation:runpulse 1.2s ease-in-out infinite;flex:none}
+  .run-badge.paused i{background:var(--warn);animation:none}
+  .run-badge.done i{background:var(--acc);animation:none}
+  @keyframes runpulse{50%{opacity:.3}}
+  .run-spinner{width:42px;height:42px;border:4px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:runspin .85s linear infinite;flex:none}
+  .run-spinner.done{border:0;animation:none;background:var(--good);position:relative}
+  .run-spinner.done:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#102017;font-size:25px;font-weight:800}
+  .run-spinner.failed{border:0;animation:none;background:var(--bad);position:relative}
+  .run-spinner.failed:after{content:"!";position:absolute;inset:0;display:grid;place-items:center;color:#241012;font-size:25px;font-weight:800}
+  @keyframes runspin{to{transform:rotate(360deg)}}
+  .run-title{font-size:17px;font-weight:700;margin:0}
+  .run-sub{color:var(--mute);font-size:12px;margin-top:3px}
+  .run-stage{margin:20px 0 10px;font-weight:600}
+  .run-track{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden}
+  .run-track>i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .25s ease}
+  .run-meta{display:flex;justify-content:space-between;gap:10px;margin-top:8px;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+  .run-detail{margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:110px;overflow:auto}
+  .run-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+  .run-actions button{min-width:90px}
+  @media(prefers-reduced-motion:reduce){.run-spinner{animation:none}.run-track>i{transition:none}}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>DEADLOCK &rsquo;26 &middot; ARENA LAB</h1>
+  <span class="hint">runs on your machine &middot; agents are executed locally</span>
+  <span class="sp"></span>
+  <label class="hint">Open a saved replay file <input id="openReplay" type="file" accept=".json,application/json"></label>
+</header>
+
+<main>
+  <section class="card" id="setup">
+    <h2>1 &middot; Agents &amp; arena</h2>
+    <div class="grid2">
+      <div>
+        <div class="row"><label style="display:block">Agent folder<br><input id="agentFolder" type="file" webkitdirectory directory multiple></label></div>
+        <div id="agentInfo" class="hint">Select a folder containing agent entrypoints and helper files.</div>
+        <div class="row" style="margin-top:8px"><button id="selectAllAgents" type="button">Select all</button><button id="clearAgents" type="button">Clear selection</button></div>
+        <div id="agentChoices" style="margin-top:8px;max-height:220px;overflow:auto"></div>
+        <div class="hint" style="margin-top:6px">Choose which Python files are separate agents. Shared helper modules should remain unchecked.</div>
+      </div>
+      <div>
+        <div class="row"><label style="display:block">Arena folder<br><input id="arenaFolder" type="file" webkitdirectory directory multiple></label></div>
+        <div id="arenaInfo" class="hint">Select the folder containing one or more arena .json files.</div>
+        <div class="row" style="margin:8px 0"><span class="hint">Mode: <b>Exhaustive 4-agent combinations</b> · every unique group of 4 plays once on every selected arena.</span></div>
+        <div class="hint" id="estimateInfo" style="margin:6px 0">Select agents and arenas to calculate the full tournament size.</div>
+        <div class="row" style="margin:6px 0 2px">
+          <label>Mode <select id="cfgMode">
+            <option value="exhaustive" selected>exhaustive - every 4-agent group</option>
+            <option value="hero">hero only - fast</option>
+          </select></label>
+          <span id="heroOnlyFields" style="display:none">
+            <label>Hero <select id="cfgHero"></select></label>
+            <label>Matches <input id="cfgMatches" type="number" min="4" max="25000" step="4" value="200" style="width:88px"></label>
+            <label>Fill bot <select id="cfgFill">
+              <option value="starter" selected>starter</option><option value="rusher">rusher</option>
+              <option value="turtle">turtle</option><option value="idle">idle</option>
+            </select></label>
+          </span>
+          <label>Workers <select id="cfgWorkers">
+            <option value="auto" selected>auto</option><option value="1">1 (serial)</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="8">8</option>
+          </select></label>
+          <label>Repetitions <input id="cfgReps" type="number" min="1" max="100" value="1" style="width:64px"></label>
+          <label>Seed <input id="cfgSeed" type="number" min="1" max="2000000000" value="1" style="width:88px"></label>
+          <label>Save replays <select id="cfgReplays">
+            <option value="failed" selected>only bad matches</option><option value="all">every match</option>
+            <option value="selected">picked below</option><option value="none">none (fastest)</option>
+          </select></label>
+        </div>
+        <div class="hint" id="cfgNote" style="margin:2px 0 6px">Workers run whole matches in parallel. Each match already spawns 4 agent processes, so more workers than cores stops helping.</div>
+        <div class="row"><button id="run" class="primary">Start exhaustive live tournament</button><span id="runMsg" class="hint">Choose agent and arena folders, select at least 4 entrypoints, then Run.</span></div>
+        <div class="bar" id="prog" style="display:none"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="arenaLive" style="display:none">
+    <h2>2 &middot; Live arena rounds</h2>
+    <div id="arenaCards" class="grid2"></div>
+    <div id="liveNow" class="hint" style="margin-top:10px">Waiting for the first match…</div>
+  </section>
+
+  <section class="card" id="results" style="display:none">
+    <h2>3 &middot; Live results and final leaderboard</h2>
+    <div id="champion"></div>
+    <div id="crit"></div>
+    <div class="grid2">
+      <div><table id="board"></table></div>
+      <div><div class="hint" style="margin-bottom:4px">Seat-0 sample diagnostics (not the full-field aggregate)</div><table id="weak"></table></div>
+    </div>
+    <h2 style="margin-top:14px">Matches <span class="hint" style="text-transform:none">&mdash; click one to watch it</span></h2>
+    <table id="matches"></table>
+    <div class="hint" id="reportDir" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card" id="player">
+    <h2>3 &middot; Replay <span id="plTitle" class="hint" style="text-transform:none"></span></h2>
+    <div class="playgrid">
+      <div>
+        <canvas id="cv" width="760" height="760"></canvas>
+        <div class="ctl">
+          <button id="bStart" title="first tick">&#9198;</button><button id="bPrev" title="step back (&larr;)">&#9664;</button>
+          <button id="bPlay" class="primary" style="min-width:74px" title="space">Play</button>
+          <button id="bNext" title="step forward (&rarr;)">&#9654;</button><button id="bEnd" title="last tick">&#9197;</button>
+          <select id="spd"><option value="0.5">0.5&times;</option><option value="1" selected>1&times;</option><option value="2">2&times;</option><option value="4">4&times;</option><option value="8">8&times;</option></select>
+          <span id="tickLbl" style="font-variant-numeric:tabular-nums;min-width:90px;text-align:right"></span>
+        </div>
+        <div class="ctl"><input id="slider" type="range" min="0" max="0" value="0"></div>
+        <div id="tagChips" style="margin-top:6px"></div>
+        <div class="hint" style="margin-top:6px">S/&#9650; Strider &middot; B/&#9632; Bulwark &middot; &#9670; red = Warden Hunter &middot; white ring = immune &middot; blue arc = DEFEND &middot; dashed = announced, solid = active hazard &middot; red tint = outside safe zone</div>
+      </div>
+      <div>
+        <div id="teams"></div>
+        <div class="hint">Events this tick</div><div class="log" id="evs"></div>
+        <div class="row" style="margin-bottom:2px"><span class="hint">Agent actions (requested &rarr; applied) for</span><select id="trTeam"></select></div>
+        <div class="log" id="trace"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<div class="run-overlay" id="runOverlay" role="dialog" aria-modal="true" aria-labelledby="runOverlayTitle">
+  <div class="run-dialog">
+    <button class="run-dismiss" id="runDismiss" type="button" title="Hide this window — the tournament keeps running in the background" aria-label="Hide this window, the tournament keeps running">&#10005;</button>
+    <div class="run-head">
+      <div class="run-spinner" id="runSpinner" aria-hidden="true"></div>
+      <div>
+        <p class="run-title" id="runOverlayTitle">Starting Arena Lab</p>
+        <div class="run-sub" id="runOverlaySub">Your agent and arenas are being prepared.</div>
+      </div>
+    </div>
+    <div class="run-stage" id="runStage" aria-live="polite">Preparing files…</div>
+    <div class="run-track"><i id="runProgress"></i></div>
+    <div class="run-meta"><span id="runPercent">0%</span><span id="runCount">Waiting for the lab…</span><span id="runElapsed">0:00</span><span id="runEta"></span></div>
+    <div class="run-detail" id="runDetail">Uploading selected folders and checking arena JSON files.</div>
+    <div class="run-actions"><button id="runPause" type="button" style="display:none">Pause</button><button id="runResume" type="button" style="display:none">Resume</button><button id="runStop" type="button" style="display:none">Stop</button><button id="runClose" type="button" style="display:none">Close</button><button id="runView" class="primary" type="button" style="display:none">View results</button></div>
+  </div>
+</div>
+
+<button class="run-badge" id="runBadge" type="button" style="display:none" title="Open the live tournament window"><i></i><span id="runBadgeText">Tournament running</span></button>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COL=["#f4a0a4","#7fd8a4","#f7d299","#b79af0"], HUNT="#e0605f";
+const CENTERS=[[9,9],[10,9],[9,10],[10,10]];
+const CONTR=[[111,116,14],[121,126,10],[131,136,7],[141,146,4],[151,156,2]];
+const cdist=(x,y)=>Math.min(...CENTERS.map(c=>Math.abs(x-c[0])+Math.abs(y-c[1])));
+const MAXHP={STRIDER:6,BULWARK:10,HUNTER:4};
+
+/* ---------------------------------------------------------------- setup: choose exactly two folders, then Run */
+const BUILTINS=["starter","rusher","turtle","idle"];
+let agentFiles=[], arenaFiles=[], agentCandidates=[];
+const relPath=f=>f.webkitRelativePath.split("/").slice(1).join("/");
+function renderAgentChoices(){
+  const box=$("agentChoices");
+  if(!agentCandidates.length){box.innerHTML="<div class='hint'>No Python entrypoint candidates found.</div>";return}
+  box.innerHTML=agentCandidates.map(p=>`<label style="display:flex;gap:8px;align-items:center;padding:3px 0;font-size:12px"><input type="checkbox" class="agent-choice" value="${esc(p.path)}" ${p.checked?"checked":""}><span>${esc(p.path)}</span></label>`).join("");
+  box.querySelectorAll(".agent-choice").forEach(x=>x.onchange=updateAgentCount);
+  updateAgentCount();
+}
+function refreshHeroChoices(){
+  const checked=[...$("agentChoices").querySelectorAll(".agent-choice:checked")].map(x=>x.value);
+  const sel=$("cfgHero"), previous=sel.value;
+  sel.innerHTML=checked.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join("")||"<option value=''>select agents first</option>";
+  if(checked.includes(previous))sel.value=previous;
+}
+function updateAgentCount(){
+  const n=$("agentChoices").querySelectorAll(".agent-choice:checked").length;
+  refreshHeroChoices();
+  $("agentInfo").textContent=`${agentFiles.length} files uploaded · ${n} agent(s) selected`;
+  updateEstimate();
+}
+function choose4(n){return n<4?0:(n*(n-1)*(n-2)*(n-3))/24}
+function updateEstimate(){
+  const n=$("agentChoices").querySelectorAll(".agent-choice:checked").length;
+  const a=arenaFiles.length, reps=Math.max(1,+$("cfgReps").value||1);
+  const heroMode=$("cfgMode").value==="hero";
+  const rounds=Math.max(1,Math.ceil(Math.max(4,+$("cfgMatches").value||200)/4));
+  const total=heroMode?rounds*4*reps:choose4(n)*a*reps;
+  $("estimateInfo").textContent=heroMode
+    ?`Hero-only: the hero plays all ${total.toLocaleString()} matches, rotating through every spawn seat, rivals drawn from your ${Math.max(0,n-1)} other agent(s) plus the fill bot. ${a} arena(s) cycle on 4-match boundaries.`
+    :(n<4?`Select at least 4 agents. ${n} currently selected.`:`${n} agents → ${choose4(n).toLocaleString()} unique 4-agent groups per arena × ${a} arenas${reps>1?` × ${reps} repetitions`:""} = ${total.toLocaleString()} matches. Arenas run one after another; matches stream live.`);
+  if(machine){
+    const w=$("cfgWorkers").value, used=w==="auto"?machine.workers:+w;
+    const eta=used>0?total*(matchSeconds/machine.workers)/used:0;
+    $("cfgNote").textContent=`This machine has ${machine.cpus} visible cores; the lab defaults to ${machine.workers} workers. `
+      +`At ${used} worker(s) ≈ ${used}× throughput, so ${total.toLocaleString()} matches is roughly ${humanEta(eta)}. `
+      +`Each match already spawns 4 agent processes, so workers beyond ${machine.cpus} stop helping.`;
+  }
+}
+for(const id of ["cfgWorkers","cfgReps","cfgSeed","cfgMode","cfgMatches"]) $(id).onchange=updateEstimate;
+$("cfgMode").onchange=()=>{$("heroOnlyFields").style.display=$("cfgMode").value==="hero"?"inline":"none";updateEstimate()};
+$("selectAllAgents").onclick=()=>{$("agentChoices").querySelectorAll(".agent-choice").forEach(x=>x.checked=true);updateAgentCount()};
+$("clearAgents").onclick=()=>{$("agentChoices").querySelectorAll(".agent-choice").forEach(x=>x.checked=false);updateAgentCount()};
+$("agentFolder").onchange=async e=>{
+  agentFiles=await Promise.all([...e.target.files].map(async f=>({path:relPath(f),content:await f.text()})));
+  const py=agentFiles.filter(x=>/\.py$/i.test(x.path)&&!/(^|\/)__init__\.py$/i.test(x.path)&&!/agent_sdk\.py$/i.test(x.path));
+  const pool=py;
+  const named=pool.filter(x=>/(^|\/)(agent|bot)[^/]*\.py$/i.test(x.path));
+  const defaults=named.length?named:pool.slice(0,1);
+  agentCandidates=pool.map(x=>({path:x.path,checked:defaults.some(d=>d.path===x.path)}));
+  renderAgentChoices();
+};
+$("arenaFolder").onchange=async e=>{
+  arenaFiles=await Promise.all([...e.target.files].filter(f=>f.name.toLowerCase().endsWith(".json")).map(async f=>({path:relPath(f),content:await f.text()})));
+  $("arenaInfo").textContent=`Selected arena folder: ${arenaFiles.length} JSON arena file(s)`;
+  updateEstimate();
+};
+
+let job=null, poll=null, runStartedAt=0, runClock=null, matchCursor=0, streamedMatchRows=[];
+let machine=null, matchSeconds=0.7, lastProgress={done:0,total:0};
+const humanEta=s=>s<60?`${Math.round(s)}s`:s<3600?`${Math.round(s/60)} min`:`${(s/3600).toFixed(1)} h`;
+fetch("/api/version").then(r=>r.json()).then(j=>{machine=j;updateEstimate()}).catch(()=>{});
+let runState="running", runCountText="", badgeLive=false;
+const overlayVisible=()=> $("runOverlay").classList.contains("show");
+const showRunOverlay=()=>{badgeLive=false;$("runOverlay").classList.add("show");$("runOverlay").setAttribute("aria-hidden","false");syncRunBadge()};
+const hideRunOverlay=()=>{$("runOverlay").classList.remove("show");$("runOverlay").setAttribute("aria-hidden","true");syncRunBadge()};
+function syncRunBadge(){
+  const badge=$("runBadge");
+  if(!overlayVisible()&&job&&(runState==="running"||runState==="paused"))badgeLive=true;
+  badge.style.display=badgeLive?"flex":"none";
+  badge.classList.toggle("paused",runState==="paused");
+  badge.classList.toggle("done",badgeLive&&runState!=="running"&&runState!=="paused");
+  $("runBadgeText").textContent=runState==="paused"
+    ?`Paused · ${runCountText} — open status`
+    :(runState==="running"?`Tournament running · ${runCountText}`:`Tournament ${runState==="done"?"finished":"stopped"} — open status`);
+}
+function setRunStatus({title="Arena Lab is working",sub="Please keep this tab open.",stage="Preparing…",percent=0,count="Preparing",detail="",state="running"}={}){
+  $("runOverlayTitle").textContent=title;$("runOverlaySub").textContent=sub;$("runStage").textContent=stage;
+  const p=Math.max(0,Math.min(100,percent));$("runProgress").style.width=p+"%";$("runPercent").textContent=Math.round(p)+"%";$("runCount").textContent=count;
+  $("runDetail").textContent=detail;
+  runState=state;runCountText=count;
+  $("runSpinner").className="run-spinner"+(state==="done"?" done":state==="error"?" failed":"");
+  const active=state==="running"||state==="paused";
+  $("runPause").style.display=state==="running"?"inline-block":"none";
+  $("runResume").style.display=state==="paused"?"inline-block":"none";
+  $("runStop").style.display=active?"inline-block":"none";
+  $("runClose").style.display=active?"none":"inline-block";
+  $("runView").style.display=(state==="done"||state==="stopped")?"inline-block":"none";
+  syncRunBadge();
+}
+function updateElapsed(){
+  const sec=Math.max(0,Math.floor((Date.now()-runStartedAt)/1000));
+  $("runElapsed").textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
+  const d=lastProgress.done, t=lastProgress.total;
+  if(d>=6&&t>d){
+    matchSeconds=sec/d;
+    $("runEta").textContent="≈ "+humanEta(matchSeconds*(t-d))+" left ("+matchSeconds.toFixed(2)+" s/match)";
+  }
+}
+function stopRunClock(){if(runClock){clearInterval(runClock);runClock=null}}
+$("runClose").onclick=hideRunOverlay;
+$("runDismiss").onclick=hideRunOverlay;
+$("runBadge").onclick=showRunOverlay;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlayVisible())hideRunOverlay()});
+async function controlTournament(action){
+  if(!job)return;
+  try{const res=await fetch("/api/control",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:job.id,action})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Control request failed");}
+  catch(err){$("runDetail").textContent=err.message;}
+}
+$("runPause").onclick=()=>controlTournament("pause");
+$("runResume").onclick=()=>controlTournament("resume");
+$("runStop").onclick=()=>{if(confirm("Stop this tournament? Completed matches and reports will be preserved."))controlTournament("stop")};
+$("runView").onclick=()=>{$("results").scrollIntoView({behavior:"smooth"});hideRunOverlay()};
+$("run").onclick=async()=>{
+  const msg=$("runMsg"); msg.className="err";
+  if(!agentFiles.length){msg.textContent="Please select the agent folder first.";return}
+  if(!arenaFiles.length){msg.textContent="Please select an arena folder containing .json files.";return}
+  const selected_entrypoints=[...$("agentChoices").querySelectorAll(".agent-choice:checked")].map(x=>x.value);
+  if(!selected_entrypoints.length){msg.textContent="Select at least one Python agent entrypoint. Helper modules should stay unchecked.";return}
+  const heroMode=$("cfgMode").value==="hero";
+  if(heroMode&&selected_entrypoints.length<2){msg.textContent="Hero-only mode needs at least two selected entrypoints: the hero and one rival.";return}
+  if(!heroMode&&selected_entrypoints.length<4){msg.textContent="Exhaustive 4-agent mode requires at least four selected entrypoints.";return}
+  const body={agent_files:agentFiles,arena_files:arenaFiles,selected_entrypoints,timeout_ms:1000,
+              seed:+$("cfgSeed").value||1, max_workers:$("cfgWorkers").value,
+              repetitions:Math.max(1,+$("cfgReps").value||1), save_replays:$("cfgReplays").value,
+              mode:$("cfgMode").value, matches:+$("cfgMatches").value||200,
+              hero:$("cfgHero").value||selected_entrypoints[0], fill:$("cfgFill").value};
+  $("run").disabled=true; msg.className="hint"; msg.textContent="Preparing your agent and arena files…";
+  $("prog").style.display="block";$("prog").firstChild.style.width="3%";
+  matchCursor=0;streamedMatchRows=[];runStartedAt=Date.now();showRunOverlay();updateElapsed();stopRunClock();runClock=setInterval(updateElapsed,1000);
+  setRunStatus({title:"Preparing your tournament",sub:"The lab is receiving your selected folders.",stage:"Uploading and validating files…",percent:3,count:`${agentFiles.length} agent files · ${arenaFiles.length} arena JSON files`,detail:`Step 1 of 3: Sending ${selected_entrypoints.length} selected agents and ${arenaFiles.length} arenas to the local server.`});
+  try{
+    const res=await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    let j={};try{j=await res.json()}catch(_){}
+    if(!res.ok)throw new Error(j.error||`Server returned HTTP ${res.status}`);
+    job=j;$("prog").firstChild.style.width="8%";
+    msg.textContent=`Running ${j.total.toLocaleString()} exhaustive matches with ${selected_entrypoints.length} agents…`;
+    setRunStatus({title:"Live tournament started",sub:`${selected_entrypoints.length} agents · ${j.arena_count} arenas · ${j.total.toLocaleString()} matches`,stage:"Arena 1 is preparing…",percent:1,count:`0 / ${j.total} matches`,detail:"Arenas run sequentially. Each completed match updates the scoreboard and becomes available to replay."});
+    $("arenaLive").style.display="block"; renderArenaStatus([]);
+    poll=setInterval(pollJob,500);
+    await pollJob();
+  }catch(err){
+    stopRunClock();$("run").disabled=false;$("prog").style.display="none";msg.className="err";msg.textContent=err.message;
+    setRunStatus({title:"Could not start the tournament",sub:"The lab returned an error. Your files have not been run.",stage:"Run failed",percent:0,count:"Not started",detail:err.message,state:"error"});
+  }
+};
+async function pollJob(){
+  if(!job)return;
+  try{
+    const res=await fetch("/api/job?id="+encodeURIComponent(job.id)+"&since="+matchCursor);
+    const j=await res.json();if(!res.ok)throw new Error(j.error||"Could not read job status");
+    const pct=j.total?Math.min(99,100*j.done/j.total):0;
+    lastProgress={done:j.done,total:j.total};
+    $("prog").firstChild.style.width=pct+"%";
+    $("runMsg").textContent=`${j.done.toLocaleString()}/${j.total.toLocaleString()} matches finished`+(j.log&&j.log.length?` · ${j.log.length} failed`:"");
+    renderArenaStatus(j.arena_status||[],j.current_arena,j.current_match);
+    if(j.match_updates&&j.match_updates.length){streamedMatchRows.push(...j.match_updates);matchCursor=j.match_cursor||matchCursor+j.match_updates.length;}
+    if(j.summary){j.summary.matches=streamedMatchRows;showResults(j.summary,false);}
+    await pollLiveMatch();
+    const current=j.current_arena?`Arena running: ${j.current_arena}`:"Preparing next arena…";
+    setRunStatus({title:j.state==="done"?"Tournament completed":j.state==="paused"?"Tournament paused":j.state==="stopped"?"Tournament stopped":"Live tournament running",sub:`${j.agent_count} agents · exhaustive four-agent combinations`,stage:j.state==="done"?"Publishing final leaderboard…":j.state==="paused"?"Execution paused; press Resume to continue.":current,percent:j.state==="done"?100:pct,count:`${j.done.toLocaleString()} / ${j.total.toLocaleString()} matches`,detail:(j.log&&j.log.length?`${j.log.length} match(es) failed:\n${j.log.slice(0,5).join("\n")}`:`Current match: ${j.current_match||"waiting"}. Completed matches and standings update as the tournament runs.`),state:j.state==="paused"?"paused":j.state==="stopped"?"stopped":j.state==="done"?"done":"running"});
+    if(j.state==="done"){
+      clearInterval(poll);poll=null;stopRunClock();$("run").disabled=false;$("prog").style.display="none";$("runMsg").className="ok";$("runMsg").textContent=`Tournament completed: ${j.completed} successful matches.`;
+      if(j.summary){j.summary.matches=streamedMatchRows;showResults(j.summary,false);}
+      setRunStatus({title:"Tournament completed!",sub:"All selected arenas have finished.",stage:"Final overall leaderboard is ready.",percent:100,count:`${j.done.toLocaleString()} / ${j.total.toLocaleString()} matches`,detail:`Results saved to: ${j.summary.report_dir}`,state:"done"});
+    }else if(j.state==="stopped"){
+      clearInterval(poll);poll=null;stopRunClock();$("run").disabled=false;$("runMsg").className="hint";$("runMsg").textContent=`Tournament stopped. ${j.completed} completed matches were preserved.`;
+      setRunStatus({title:"Tournament stopped",sub:"Completed matches have been preserved.",stage:"You can review the partial leaderboard and replays.",percent:pct,count:`${j.done} / ${j.total} matches`,detail:`Saved results: ${j.summary.report_dir}`,state:"stopped"});
+    }else if(j.state==="error"){
+      clearInterval(poll);poll=null;stopRunClock();$("run").disabled=false;$("runMsg").className="err";$("runMsg").textContent=j.error+(j.log.length?" — "+j.log[0]:"");
+      setRunStatus({title:"Tournament stopped with an error",sub:"The lab could not complete this run.",stage:"Run failed",percent:pct,count:`${j.done} / ${j.total} matches`,detail:j.error+(j.log.length?"\n"+j.log.slice(0,5).join("\n"):""),state:"error"});
+    }
+  }catch(err){
+    clearInterval(poll);poll=null;stopRunClock();$("run").disabled=false;$("runMsg").className="err";$("runMsg").textContent=err.message;
+    setRunStatus({title:"Lost connection to Arena Lab",sub:"The status request failed.",stage:"Unable to read progress",percent:0,count:"Status unavailable",detail:err.message,state:"error"});
+  }
+}
+function renderArenaStatus(arenas,currentArena,currentMatch){
+  if(!arenas||!arenas.length){$("arenaCards").innerHTML="<div class='hint'>Building exhaustive schedule…</div>";return}
+  $("arenaLive").style.display="block";
+  $("arenaCards").innerHTML=arenas.map(a=>{
+    const pct=a.total?Math.round(100*a.done/a.total):0;
+    const mini=a.status==="done"&&a.leaderboard?`<div class="hint" style="margin-top:8px"><b>Arena final standings</b><br>${a.leaderboard.slice(0,3).map((b,i)=>`${i+1}. ${esc(b.label)} · ${Number(b.avg_points||0).toFixed(2)} pts`).join("<br>")}</div>`:"";
+    return `<div class="arena-card"><div class="top"><b>${esc(a.name)}</b><span class="status-pill ${a.status}">${esc(a.status.toUpperCase())}</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="hint" style="margin-top:6px">${a.done.toLocaleString()} / ${a.total.toLocaleString()} matches · ${pct}% · ${a.failed} failed</div>${mini}</div>`;
+  }).join("");
+  $("liveNow").textContent=currentArena?`Now running: ${currentArena} · Match ${currentMatch||"starting"}. The next arena remains queued until this one finishes.`:"Arenas are queued in the selected folder order.";
+}
+async function pollLiveMatch(){
+  if(!job)return;
+  try{const res=await fetch(`/api/live?job=${encodeURIComponent(job.id)}`);if(!res.ok)return;const live=await res.json();updateLiveReplay(live);}catch(_){/* live viewer is supplementary to match execution */}
+}
+
+
+/* ---------------------------------------------------------------- results */
+const f2=(x,n=2)=>x==null?"-":Number(x).toFixed(n);
+function showResults(S,initial=true){
+  $("results").style.display="block";
+  if(S.is_final&&S.leaderboard.length){
+    const medals=["🥇","🥈","🥉"];
+    $("champion").innerHTML=`<div class="podium">${S.leaderboard.slice(0,3).map((b,i)=>`<div class="podium-item ${i===0?"first":""}"><div class="podium-rank">${medals[i]}</div><div class="podium-name">${esc(b.label)}</div><div class="podium-score">${Number(b.avg_points||0).toFixed(2)} avg pts · ${(b.wins*100).toFixed(0)}% wins</div><div class="hint">${b.matches} matches · avg place ${Number(b.avg_place||0).toFixed(2)}</div></div>`).join("")}</div>`;
+  }else{$("champion").innerHTML="";}
+  const crit=S.problems.filter(p=>S.critical.includes(p.tag));
+  const fieldNote=`<div class="hint" style="margin-bottom:8px">Exhaustive tournament: ${S.agent_count} agents · ${S.total_matches||S.matches.length} scheduled matches · ${S.completed_matches??S.matches.length} completed so far. Standings are provisional until every arena finishes.</div>`;
+  $("crit").innerHTML=fieldNote+(crit.length?`<div class="err" style="margin-bottom:8px"><b>Critical:</b> ${crit.map(c=>esc(c.tag)+" ("+c.matches+" matches)").join(", ")}. A real match would be void. ${esc(S.help[crit[0].tag]||"")}</div>`:"");
+  $("board").innerHTML="<tr><th>agent</th><th>matches</th><th>avg place</th><th>avg pts</th><th>win %</th><th>relay pts</th><th>deaths</th><th>ms avg / max</th><th>faults</th></tr>"+
+    S.leaderboard.map(b=>`<tr><td>${esc(b.label)}${b.label===S.hero?' <span class="chip">hero</span>':""}</td><td>${b.matches}</td><td>${f2(b.avg_place)}</td><td>${f2(b.avg_points)}</td><td>${(b.wins*100).toFixed(0)}</td><td>${f2(b.avg_relay,1)}</td><td>${f2(b.avg_deaths)}</td><td>${f2(b.avg_ms,1)} / ${f2(b.max_ms,0)}</td><td>${b.problems}</td></tr>`).join("");
+  const weak=S.problems.filter(p=>p.impact>0||S.critical.includes(p.tag));
+  $("weak").innerHTML=weak.length?"<tr><th>problem</th><th>#</th><th>place with / without</th></tr>"+weak.slice(0,10).map(p=>`<tr title="${esc(S.help[p.tag])}"><td><b>${esc(p.tag)}</b><div class="hint">${esc(S.help[p.tag])}</div></td><td>${p.matches}</td><td>${f2(p.avg_place_with)} / ${f2(p.avg_place_without)}</td></tr>`).join(""):"<tr><td class='hint'>nothing flagged</td></tr>";
+  $("matches").innerHTML="<tr><th>match</th><th>arena</th><th>sample seat</th><th>sample place</th><th>relay pts</th><th>players (place)</th><th>problems</th></tr>"+
+    S.matches.map(m=>`<tr class="m" data-id="${m.id}"><td>${m.id}</td><td>${esc(m.arena)}</td><td>${m.seat}</td><td><span class="pl p${m.place}">${m.place}</span></td><td>${m.relay_points}</td>
+      <td>${m.labels.map((l,i)=>`<span style="color:${COL[i]}">&#9679;</span> ${esc(l)} (${m.places[i]})`).join(" &nbsp; ")}</td>
+      <td>${[...new Set(m.tags.map(t=>t[0]))].map(t=>`<span class="chip ${S.critical.includes(t)?"crit":""}">${esc(t)}</span>`).join("")}</td></tr>`).join("");
+  document.querySelectorAll("#matches tr.m").forEach(tr=>tr.onclick=()=>{document.querySelectorAll("#matches tr.m").forEach(x=>x.classList.remove("sel"));tr.classList.add("sel");openMatch(tr.dataset.id)});
+  $("reportDir").textContent="Full report, traces, replays for the kit viewer and repro files were saved in: "+S.report_dir;
+  if(initial){
+    const worst=[...S.matches].sort((a,b)=>b.place-a.place)[0];
+    if(worst){const row=document.querySelector(`#matches tr[data-id="${worst.id}"]`);if(row)row.click()}
+    $("results").scrollIntoView({behavior:"smooth"});
+  }
+}
+async function openMatch(id){
+  liveMode=false;play(false);
+  const m=await (await fetch(`/api/match?job=${job.id}&id=${id}`)).json();
+  loadReplay(m.replay,{trace:m.trace,events:m.events,labels:m.labels,hero:m.hero_seat,tags:m.tags,title:`${id} · ${m.arena}`});
+}
+$("openReplay").onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  try{const r=JSON.parse(await f.text()); if(!r||!Array.isArray(r.frames)||!r.frames.length)throw 0;
+    loadReplay(r,{trace:{},events:[],labels:r.frames[0].teams.map(t=>t.name),hero:-1,tags:[],title:f.name})}
+  catch(err){alert("That file is not a schema-8 replay JSON.")}
+};
+
+/* ---------------------------------------------------------------- player */
+let R=null, frames=[], T=0, playing=false, lastTs=0, shownTick=-1, liveMode=false, liveMatchId=null;
+const TICK_MS=650, cv=$("cv"), ctx=cv.getContext("2d"), S=cv.width/20;
+
+function loadReplay(replay,ex){
+  liveMode=!!ex.live; liveMatchId=ex.live?ex.matchId:null;
+  R={replay,...ex}; frames=replay.frames; T=0; shownTick=-1; playing=false; $("bPlay").textContent="Play";
+  $("player").style.display="block"; $("plTitle").textContent="· "+ex.title;
+  $("slider").max=frames.length-1; $("slider").value=0;
+  const sel=$("trTeam"); sel.innerHTML=""; ex.labels.forEach((l,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${i}: ${l}`+(i===ex.hero?" (sample seat)":"");sel.appendChild(o)}); sel.value=Math.max(0,ex.hero);
+  sel.onchange=()=>{shownTick=-1;updatePanels()};
+  $("tagChips").innerHTML=(ex.tags||[]).filter(t=>t[2]).map(t=>`<span class="chip tick" data-t="${t[2]}" title="${esc(t[1])}">${esc(t[0])} @t${t[2]}</span>`).join("")||"";
+  document.querySelectorAll("#tagChips .chip").forEach(c=>c.onclick=()=>{seek(Math.max(0,+c.dataset.t-4));play(false)});
+  $("player").scrollIntoView({behavior:"smooth"}); draw(); updatePanels();
+  if(liveMode)play(true);
+}
+function updateLiveReplay(payload){
+  if(!payload.frames||!payload.frames.length)return;
+  if(!R||liveMatchId!==payload.match_id){
+    loadReplay({schema_version:8,map:payload.map,frames:payload.frames},{trace:{},events:payload.events||[],labels:payload.labels,hero:-1,tags:[],title:`LIVE · ${payload.match_id} · ${payload.arena}`,live:true,matchId:payload.match_id});
+    if(payload.complete){liveMode=false;play(false);seek(frames.length-1);$("plTitle").textContent=`· ${payload.match_id} · ${payload.arena} (completed)`;}
+  }else{
+    frames=payload.frames;R.replay.frames=frames;R.events=payload.events||[];$("slider").max=frames.length-1;
+    if(payload.complete){liveMode=false;play(false);seek(frames.length-1);$("plTitle").textContent=`· ${payload.match_id} · ${payload.arena} (completed)`;}
+    if(!playing&&liveMode)play(true);
+    if(T>=frames.length-1){T=frames.length-1;draw();updatePanels();}
+  }
+}
+function seek(t){T=Math.max(0,Math.min(frames.length-0.001,t));draw();updatePanels()}
+function play(on){playing=on;$("bPlay").textContent=on?"Pause":"Play";if(on){if(T>=frames.length-1)T=0;lastTs=performance.now();requestAnimationFrame(loop)}}
+function loop(ts){
+  if(!playing)return;
+  T+=(ts-lastTs)/TICK_MS*(+$("spd").value); lastTs=ts;
+  if(T>=frames.length-0.001){
+    if(liveMode){T=Math.max(0,frames.length-1);}
+    else{T=frames.length-0.001;play(false)}
+  }
+  draw();updatePanels();if(playing)requestAnimationFrame(loop);
+}
+$("bPlay").onclick=()=>play(!playing);
+$("bStart").onclick=()=>{play(false);seek(0)};$("bEnd").onclick=()=>{play(false);seek(frames.length-1)};
+$("bPrev").onclick=()=>{play(false);seek(Math.floor(T)-1)};$("bNext").onclick=()=>{play(false);seek(Math.floor(T)+1)};
+$("slider").oninput=e=>{play(false);seek(+e.target.value)};
+addEventListener("keydown",e=>{if(!R||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.code==="Space"){e.preventDefault();play(!playing)}else if(e.code==="ArrowRight")$("bNext").click();else if(e.code==="ArrowLeft")$("bPrev").click()});
+
+const ease=p=>p<0?0:p>1?1:p*p*(3-2*p);
+function draw(){
+  if(!R)return;
+  const k=Math.floor(T), fr=T-k, F=frames[k], P=k>0?frames[k-1]:F, tick=F.tick;
+  const prev=new Map(P.units.map(u=>[u.id,u])), mv=ease(fr/0.55);
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for(let y=0;y<20;y++)for(let x=0;x<20;x++){ctx.fillStyle=(x+y)%2?"#242730":"#292c35";ctx.fillRect(x*S,y*S,S,S)}
+  // safe zone
+  const rad=F.zone_radius;
+  if(rad!=null){ctx.fillStyle="rgba(230,80,80,.17)";for(let y=0;y<20;y++)for(let x=0;x<20;x++)if(cdist(x,y)>rad)ctx.fillRect(x*S,y*S,S,S)}
+  const nx=CONTR.find(c=>tick>=c[0]&&tick<c[1]);
+  if(nx){ctx.fillStyle="rgba(230,150,60,.10)";for(let y=0;y<20;y++)for(let x=0;x<20;x++)if(cdist(x,y)>nx[2]&&(rad==null||cdist(x,y)<=rad))ctx.fillRect(x*S,y*S,S,S)}
+  // walls
+  (R.replay.map.walls||[]).forEach(w=>{ctx.fillStyle="#13151a";ctx.fillRect(w.x*S+2,w.y*S+2,S-4,S-4);ctx.strokeStyle="#666575";ctx.lineWidth=1.2;ctx.strokeRect(w.x*S+4,w.y*S+4,S-8,S-8)});
+  // wells
+  F.wells.forEach(w=>{const x=(w.position.x+.5)*S,y=(w.position.y+.5)*S;ctx.beginPath();ctx.arc(x,y,S*.2,0,7);ctx.fillStyle=w.charged?"#a8d1f2":"#4a5262";ctx.fill();ctx.strokeStyle="#1b2636";ctx.lineWidth=3;ctx.stroke()});
+  (F.harvests||[]).forEach(id=>{const u=F.units.find(u=>u.id===id);if(u){ctx.strokeStyle=`rgba(168,209,242,${1-fr})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc((u.position.x+.5)*S,(u.position.y+.5)*S,S*(.3+fr*.5),0,7);ctx.stroke()}});
+  // relays
+  const corrupt=new Set(F.corrupt||[]);
+  F.relays.forEach(r=>{const x=(r.position.x+.5)*S,y=(r.position.y+.5)*S,o=r.owner_team_id;
+    ctx.fillStyle=o==null?"#f7d299":COL[o];ctx.fillRect(x-S*.24,y-S*.24,S*.48,S*.48);ctx.strokeStyle="#f6f2ec";ctx.lineWidth=2;ctx.strokeRect(x-S*.29,y-S*.29,S*.58,S*.58);
+    if(corrupt.has(r.id)){ctx.strokeStyle="#b79af0";ctx.setLineDash([4,3]);ctx.lineWidth=3;ctx.strokeRect(x-S*.4,y-S*.4,S*.8,S*.8);ctx.setLineDash([])}});
+  // announced warnings (dashed)
+  (F.warnings||[]).forEach(w=>{
+    if(w.kind==="PULSE"){const xs=w.tiles.map(t=>t[0]),ys=w.tiles.map(t=>t[1]);ctx.strokeStyle="#f4a0a4";ctx.setLineDash([6,4]);ctx.lineWidth=2.5;ctx.strokeRect(Math.min(...xs)*S+2,Math.min(...ys)*S+2,(Math.max(...xs)-Math.min(...xs)+1)*S-4,(Math.max(...ys)-Math.min(...ys)+1)*S-4);ctx.setLineDash([])}
+    else if(w.kind==="SEAL"){w.tiles.forEach(t=>{ctx.strokeStyle="#b79af0";ctx.setLineDash([5,3]);ctx.lineWidth=2;ctx.strokeRect(t[0]*S+3,t[1]*S+3,S-6,S-6);ctx.setLineDash([])})}
+    else if(w.kind==="HUNT"){const t=w.tiles[0];ctx.fillStyle=HUNT;ctx.font=`bold ${S*.5}px sans-serif`;ctx.textAlign="center";ctx.fillText("!"+(w.starts-tick),(t[0]+.5)*S,(t[1]+.68)*S)}});
+  // active hazards
+  const pulse=.22+.12*Math.sin(performance.now()/120);
+  (F.pulses||[]).forEach(p=>{const x0=Math.max(0,p.center.x-1),y0=Math.max(0,p.center.y-1),x1=Math.min(19,p.center.x+1),y1=Math.min(19,p.center.y+1);
+    ctx.fillStyle=`rgba(244,100,110,${pulse+.1})`;ctx.fillRect(x0*S,y0*S,(x1-x0+1)*S,(y1-y0+1)*S);ctx.strokeStyle="#f4a0a4";ctx.lineWidth=3;ctx.strokeRect(x0*S+2,y0*S+2,(x1-x0+1)*S-4,(y1-y0+1)*S-4)});
+  (F.seals||[]).forEach(s=>s.positions.forEach(p=>{ctx.fillStyle="#736384";ctx.fillRect(p.x*S+2,p.y*S+2,S-4,S-4);ctx.strokeStyle="#d2b4f2";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p.x*S+7,p.y*S+7);ctx.lineTo((p.x+1)*S-7,(p.y+1)*S-7);ctx.moveTo((p.x+1)*S-7,p.y*S+7);ctx.lineTo(p.x*S+7,(p.y+1)*S-7);ctx.stroke()}));
+  // drops
+  (F.drops||[]).forEach(d=>{const x=(d[0]+.5)*S,y=(d[1]+.5)*S;ctx.fillStyle="#f7d299";ctx.beginPath();ctx.moveTo(x,y-S*.2);ctx.lineTo(x+S*.2,y);ctx.lineTo(x,y+S*.2);ctx.lineTo(x-S*.2,y);ctx.fill();ctx.fillStyle="#241b08";ctx.font=`bold ${S*.26}px sans-serif`;ctx.textAlign="center";ctx.fillText("+"+d[2],x,y+S*.09)});
+  // units that just died (fade)
+  const cur=new Set(F.units.map(u=>u.id));
+  P.units.forEach(u=>{if(!cur.has(u.id)&&k>0){ctx.globalAlpha=Math.max(0,1-fr*1.6);drawUnit(u,u.position.x,u.position.y,false,false);ctx.globalAlpha=1;
+    ctx.fillStyle="#fff";ctx.font=`bold ${S*.6}px sans-serif`;ctx.textAlign="center";ctx.globalAlpha=Math.max(0,1-fr);ctx.fillText("✕",(u.position.x+.5)*S,(u.position.y+.75)*S);ctx.globalAlpha=1}});
+  // units (tweened)
+  const defs=new Set(F.defends||[]);
+  F.units.forEach(u=>{const p=prev.get(u.id);let x=u.position.x,y=u.position.y;
+    if(p){x=p.position.x+(u.position.x-p.position.x)*mv;y=p.position.y+(u.position.y-p.position.y)*mv}
+    drawUnit(u,x,y,defs.has(u.id),true);
+    if(p&&u.hp<p.hp&&fr<.9){ctx.fillStyle=`rgba(255,120,120,${1-fr})`;ctx.font=`bold ${S*.42}px sans-serif`;ctx.textAlign="center";ctx.fillText("-"+(p.hp-u.hp),(x+.5)*S,(y-.1-fr*.5)*S)}});
+  // attack lines
+  if(fr<.75)(F.attacks||[]).forEach(a=>{ctx.strokeStyle=`rgba(255,235,140,${1-fr/.75})`;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo((a[0]+.5)*S,(a[1]+.5)*S);ctx.lineTo((a[2]+.5)*S,(a[3]+.5)*S);ctx.stroke();
+    ctx.fillStyle=`rgba(255,235,140,${1-fr/.75})`;ctx.beginPath();ctx.arc((a[2]+.5)*S,(a[3]+.5)*S,S*.18,0,7);ctx.fill()});
+  // tick banner for hazards
+  ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,0,150,24);ctx.fillStyle="#fff";ctx.font="13px ui-monospace,monospace";ctx.textAlign="left";ctx.fillText(`tick ${String(tick).padStart(3,"0")} / ${frames[frames.length-1].tick}`+(rad!=null?`  zone r${rad}`:""),6,16);
+  $("slider").value=k; $("tickLbl").textContent=`tick ${tick}/${frames[frames.length-1].tick}`;
+}
+function drawUnit(u,gx,gy,defended,full){
+  const x=(gx+.5)*S,y=(gy+.5)*S,col=u.kind==="HUNTER"?HUNT:COL[u.team_id]??"#ccc",r=S*.36;
+  ctx.fillStyle="#181b22";ctx.beginPath();ctx.arc(x,y,S*.42,0,7);ctx.fill();
+  ctx.fillStyle=col;ctx.strokeStyle="#0008";ctx.lineWidth=1.5;ctx.beginPath();
+  if(u.kind==="STRIDER"){ctx.moveTo(x,y-r);ctx.lineTo(x+r,y+r*.8);ctx.lineTo(x-r,y+r*.8);ctx.closePath()}
+  else if(u.kind==="BULWARK"){ctx.rect(x-r*.8,y-r*.8,r*1.6,r*1.6)}
+  else{ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath()}
+  ctx.fill();ctx.stroke();
+  if(full&&u.immune){ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,S*.45,0,7);ctx.stroke()}
+  if(defended){ctx.strokeStyle="#6cb4ff";ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,S*.47,-2.4,-.74);ctx.stroke()}
+  const mh=MAXHP[u.kind]||6,pct=Math.max(0,Math.min(1,u.hp/mh));
+  ctx.fillStyle="#111216";ctx.fillRect(x-S*.36,y+S*.38,S*.72,4);ctx.fillStyle=pct>.5?"#8be0a8":pct>.25?"#f7d299":"#f4a0a4";ctx.fillRect(x-S*.36+.5,y+S*.38+.5,(S*.72-1)*pct,3);
+  ctx.fillStyle="#fff";ctx.font=`bold ${S*.24}px sans-serif`;ctx.textAlign="center";ctx.fillText(u.kind==="HUNTER"?"h":String(u.id%10===1?"S":"B"),x,y+S*.09);
+}
+
+function evText(e){
+  const L=R.labels,tn=i=>`<span style="color:${COL[i]}">${esc(L[i]??("team "+i))}</span>`;
+  switch(e.type){
+    case"WARDEN":return `Warden announces <b>${e.kind}</b> (effect from tick ${e.starts})`;
+    case"CAPTURE":return `${tn(e.team)} captured relay ${e.relay}`+(e.prev_owner!=null?` from ${tn(e.prev_owner)}`:"");
+    case"CAPTURE_CLASH":return `capture clash on relay ${e.relay}: ${e.teams.map(tn).join(" vs ")} (all fail)`;
+    case"DEATH":return `<b style="color:var(--bad)">${tn(e.team)} ${e.kind.toLowerCase()} died</b> at (${e.pos}) · cause ${e.cause} ${JSON.stringify(e.sources)} · ${e.adjacent_enemies} adjacent enemy, flux ${e.flux}`;
+    case"HUNTER_SPAWN":return `Hunter arrives at (${e.pos})`;
+    case"REVIVE":return `${tn(e.team)} unit ${e.unit} revived (immune 2 ticks)`;
+    case"ELIMINATED":return `<b style="color:var(--bad)">${tn(e.team)} eliminated</b>`;
+  }return esc(e.type);
+}
+function updatePanels(){
+  if(!R)return; const k=Math.floor(T); if(k===shownTick)return; shownTick=k;
+  const F=frames[k], tick=F.tick;
+  $("teams").innerHTML=F.teams.map(t=>{
+    const us=F.units.filter(u=>u.team_id===t.id).sort((a,b)=>a.id-b.id);
+    return `<div class="tm"><span class="dot" style="background:${COL[t.id]}"></span><b>${esc(t.name)}</b>${t.id===R.hero?' <span class="chip">hero</span>':""}
+      <span style="float:right">flux <b>${t.flux}</b> · relay pts <b>${t.objective_points}</b></span><div>`+
+      (us.length?us.map(u=>`${u.kind[0]}${u.immune?"✦":""}<span class="hp"><i style="width:${100*u.hp/(MAXHP[u.kind]||6)}%;background:${COL[t.id]}"></i></span>${u.hp}`).join(" &nbsp; "):'<span class="err">no living unit</span>')+`</div></div>`}).join("");
+  const evs=(R.events||[]).filter(e=>e.tick===tick);
+  $("evs").innerHTML=evs.length?evs.map(e=>"<div>"+evText(e)+"</div>").join(""):'<span class="hint">'+((R.events||[]).length?"nothing notable":"(no event log in this file)")+"</span>";
+  const tr=(R.trace||{})[String(tick)], team=$("trTeam").value, td=tr&&tr[team];
+  $("trace").innerHTML=td?`<div class="hint">flux ${td.flux} → ${td.flux_end}</div>`+td.units.map(u=>`<pre>${esc(u.kind[0]+u.id)} (${u.pos}) hp${u.hp}  ${esc(u.requested)}${u.valid?"":` <span class="err">→ WAIT (${esc(u.reason)})</span>`}  ⇒ (${u.end_pos||u.pos}) hp${u.end_hp??u.hp}</pre>`).join("")+(td.events.length?"<pre class='err'>"+esc(td.events.join("; "))+"</pre>":""):'<span class="hint">no action log for this tick/team</span>';
+}
+
+</script>
+</body>
+</html>

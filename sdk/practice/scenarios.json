@@ -1,0 +1,6249 @@
+{
+  "schema_version": 1,
+  "description": "Public synthetic observations for action-level local practice. These fixtures do not simulate complete matches or predict official results.",
+  "match_id": "deadlock-public-practice-scenarios",
+  "team_id": 1,
+  "scenarios": [
+    {
+      "id": "normal-movement",
+      "tick": 1,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 7,
+          "y": 2,
+          "owner_team_id": null
+        }
+      ],
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "blocked-movement",
+      "tick": 1,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "terrain": [
+        {
+          "x": 3,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 6,
+          "y": 5,
+          "owner_team_id": null
+        }
+      ],
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "two-step-strider",
+      "tick": 1,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 7,
+          "y": 4,
+          "owner_team_id": null
+        }
+      ],
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11,
+        "steps": 2
+      }
+    },
+    {
+      "id": "attack-before-movement",
+      "tick": 2,
+      "flux": 2,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "enemies": [
+        {
+          "id": 21,
+          "kind": "STRIDER",
+          "x": 5,
+          "y": 5,
+          "team_id": 2
+        }
+      ],
+      "expect": {
+        "action": "ATTACK",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "shared-flux-budget",
+      "tick": 2,
+      "flux": 2,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "enemies": [
+        {
+          "id": 21,
+          "kind": "STRIDER",
+          "x": 5,
+          "y": 5,
+          "team_id": 2
+        },
+        {
+          "id": 22,
+          "kind": "BULWARK",
+          "x": 9,
+          "y": 5,
+          "team_id": 3
+        }
+      ],
+      "expect": {
+        "max_action_cost": 2
+      }
+    },
+    {
+      "id": "relay-capture",
+      "tick": 2,
+      "flux": 1,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "terrain": [
+        {
+          "x": 4,
+          "y": 5,
+          "kind": "CONTROL_RELAY",
+          "object_id": 0
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 5,
+          "owner_team_id": null
+        }
+      ],
+      "expect": {
+        "action": "CAPTURE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "flux-harvest",
+      "tick": 2,
+      "flux": 5,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "terrain": [
+        {
+          "x": 4,
+          "y": 5,
+          "kind": "FLUX_WELL",
+          "object_id": 0
+        }
+      ],
+      "expect": {
+        "action": "HARVEST",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "avoid-harvest-at-flux-cap",
+      "tick": 2,
+      "flux": 14,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "terrain": [
+        {
+          "x": 4,
+          "y": 5,
+          "kind": "FLUX_WELL",
+          "object_id": 0
+        }
+      ],
+      "expect": {
+        "no_action": "HARVEST",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "defend",
+      "tick": 2,
+      "flux": 1,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "enemies": [
+        {
+          "id": 21,
+          "kind": "BULWARK",
+          "x": 5,
+          "y": 5,
+          "team_id": 2
+        }
+      ],
+      "expect": {
+        "action": "DEFEND",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "pulse-warning-escape",
+      "tick": 2,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "warden_telegraphs": [
+        {
+          "kind": "PULSE",
+          "starts_at_tick": 2,
+          "ends_after_tick": 2,
+          "center": {
+            "x": 5,
+            "y": 5
+          },
+          "relay_id": null,
+          "tiles": [
+            {
+              "x": 4,
+              "y": 4
+            },
+            {
+              "x": 5,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 5
+            },
+            {
+              "x": 5,
+              "y": 5
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 4,
+              "y": 6
+            },
+            {
+              "x": 5,
+              "y": 6
+            },
+            {
+              "x": 6,
+              "y": 6
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "must_leave_warning": 11
+      }
+    },
+    {
+      "id": "seal-blocker",
+      "tick": 2,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "terrain": [
+        {
+          "x": 6,
+          "y": 4,
+          "kind": "CONTROL_RELAY",
+          "object_id": 0
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 6,
+          "y": 4,
+          "owner_team_id": null
+        }
+      ],
+      "warden_telegraphs": [
+        {
+          "kind": "SEAL",
+          "starts_at_tick": 3,
+          "ends_after_tick": 4,
+          "center": null,
+          "relay_id": null,
+          "tiles": [
+            {
+              "x": 3,
+              "y": 4
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "move_not_into_warning": 11
+      }
+    },
+    {
+      "id": "hunt-entry-warning",
+      "tick": 2,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "warden_telegraphs": [
+        {
+          "kind": "HUNT",
+          "starts_at_tick": 3,
+          "ends_after_tick": 3,
+          "center": {
+            "x": 5,
+            "y": 5
+          },
+          "relay_id": null,
+          "tiles": [
+            {
+              "x": 5,
+              "y": 5
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "must_leave_warning": 11
+      }
+    },
+    {
+      "id": "revival-immunity",
+      "tick": 2,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 4,
+          "y": 4,
+          "immune": true
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "enemies": [
+        {
+          "id": 21,
+          "kind": "STRIDER",
+          "x": 4,
+          "y": 5,
+          "team_id": 2
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 3,
+          "y": 4,
+          "owner_team_id": null
+        }
+      ],
+      "expect": {
+        "no_action_any": [
+          "ATTACK",
+          "CAPTURE"
+        ],
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "late-game-contraction",
+      "tick": 151,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": 12,
+          "kind": "BULWARK",
+          "x": 17,
+          "y": 17
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 4,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 151,
+          "starts_at_tick": 156,
+          "safe_radius": 2
+        }
+      },
+      "expect": {
+        "move_closer_to_safe_zone": 11
+      }
+    },
+    {
+      "id": "empty-action-bundle",
+      "tick": 1,
+      "flux": 6,
+      "units": [],
+      "expect": {
+        "empty_actions": true
+      }
+    },
+    {
+      "id": "occupied-four-centers-safe-alternatives",
+      "tick": 156,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 6,
+          "y": 9,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 9,
+          "y": 9,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11,
+        "inside_radius": 2
+      },
+      "enemies": [
+        {
+          "id": 21,
+          "team_id": 2,
+          "kind": "STRIDER",
+          "x": 10,
+          "y": 9,
+          "hp": 6,
+          "immune": true
+        },
+        {
+          "id": 31,
+          "team_id": 3,
+          "kind": "STRIDER",
+          "x": 9,
+          "y": 10,
+          "hp": 6,
+          "immune": true
+        },
+        {
+          "id": 41,
+          "team_id": 4,
+          "kind": "STRIDER",
+          "x": 10,
+          "y": 10,
+          "hp": 6,
+          "immune": true
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 2,
+        "hazard_damage": 2,
+        "next_contraction": null
+      }
+    },
+    {
+      "id": "breached-safe-zone-before-harvest",
+      "tick": 156,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 5,
+          "y": 9,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11,
+        "move_closer_to_safe_zone": 11
+      },
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 2,
+        "hazard_damage": 2,
+        "next_contraction": null
+      },
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 5,
+            "y": 9
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ]
+    },
+    {
+      "id": "upcoming-contraction-before-capture",
+      "tick": 151,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 6,
+          "y": 9,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11,
+        "inside_radius": 2
+      },
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 4,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 151,
+          "starts_at_tick": 156,
+          "safe_radius": 2
+        }
+      },
+      "relays": [
+        {
+          "id": 0,
+          "x": 6,
+          "y": 10,
+          "owner_team_id": null
+        }
+      ]
+    },
+    {
+      "id": "odd-tick-low-hp-defence",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 2
+        }
+      ],
+      "expect": {
+        "action": "DEFEND",
+        "unit_id": 11
+      },
+      "enemies": [
+        {
+          "id": 21,
+          "x": 5,
+          "y": 5,
+          "kind": "BULWARK",
+          "hp": 10,
+          "team_id": 2
+        }
+      ]
+    },
+    {
+      "id": "cooldown-start",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 2
+        }
+      ],
+      "expect": {
+        "action": "DEFEND",
+        "unit_id": 11
+      },
+      "enemies": [
+        {
+          "id": 21,
+          "x": 5,
+          "y": 5,
+          "kind": "BULWARK",
+          "hp": 10,
+          "team_id": 2
+        }
+      ],
+      "match_id": "defend-cooldown-sequence"
+    },
+    {
+      "id": "cooldown-next",
+      "tick": 6,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 2
+        }
+      ],
+      "expect": {
+        "action": "ATTACK",
+        "unit_id": 11
+      },
+      "enemies": [
+        {
+          "id": 21,
+          "x": 5,
+          "y": 5,
+          "kind": "BULWARK",
+          "hp": 10,
+          "team_id": 2
+        }
+      ],
+      "match_id": "defend-cooldown-sequence"
+    },
+    {
+      "id": "cooldown-ready",
+      "tick": 7,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 2
+        }
+      ],
+      "expect": {
+        "action": "DEFEND",
+        "unit_id": 11
+      },
+      "enemies": [
+        {
+          "id": 21,
+          "x": 5,
+          "y": 5,
+          "kind": "BULWARK",
+          "hp": 10,
+          "team_id": 2
+        }
+      ],
+      "match_id": "defend-cooldown-sequence"
+    },
+    {
+      "id": "low-flux-vulnerable-unit-priority",
+      "tick": 5,
+      "flux": 1,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 8,
+          "y": 5,
+          "kind": "BULWARK",
+          "hp": 2
+        }
+      ],
+      "expect": {
+        "action": "DEFEND",
+        "unit_id": 12,
+        "max_action_cost": 1,
+        "capture_count": 0
+      },
+      "enemies": [
+        {
+          "id": 21,
+          "x": 9,
+          "y": 5,
+          "kind": "BULWARK",
+          "hp": 10,
+          "team_id": 2
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 2,
+          "y": 3,
+          "owner_team_id": null
+        }
+      ]
+    },
+    {
+      "id": "opposite-side-relay-contest",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 4,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "no_action": "CAPTURE",
+        "unit_id": 11
+      },
+      "enemies": [
+        {
+          "id": 21,
+          "x": 4,
+          "y": 6,
+          "kind": "BULWARK",
+          "hp": 10,
+          "team_id": 2
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 5,
+          "owner_team_id": null,
+          "contested": true
+        }
+      ]
+    },
+    {
+      "id": "simultaneous-capture-rival-visible",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 4,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "capture_count": 0
+      },
+      "enemies": [
+        {
+          "id": 21,
+          "x": 4,
+          "y": 6,
+          "kind": "BULWARK",
+          "hp": 10,
+          "team_id": 2
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 5,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ]
+    },
+    {
+      "id": "neutral-self-contested-is-capturable",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 4,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "action": "CAPTURE",
+        "unit_id": 11
+      },
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 5,
+          "owner_team_id": null,
+          "contested": true
+        }
+      ]
+    },
+    {
+      "id": "contended-relay-reconsidered",
+      "tick": 6,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 4,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "action": "CAPTURE",
+        "unit_id": 11
+      },
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 5,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ]
+    },
+    {
+      "id": "one-allied-capture-per-relay",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 4,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 4,
+          "y": 6,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "expect": {
+        "capture_count": 1
+      },
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 5,
+          "owner_team_id": null,
+          "contested": true
+        }
+      ]
+    },
+    {
+      "id": "critically-low-flux-no-wasteful-capture",
+      "tick": 5,
+      "flux": 1,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 4,
+          "kind": "STRIDER",
+          "hp": 1
+        }
+      ],
+      "expect": {
+        "capture_count": 0
+      },
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 5,
+          "owner_team_id": null
+        }
+      ]
+    },
+    {
+      "id": "pulse-center-straight-two-step-exit",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 5,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11,
+        "steps": 2,
+        "must_leave_warning": 11
+      },
+      "warden_telegraphs": [
+        {
+          "kind": "PULSE",
+          "starts_at_tick": 5,
+          "ends_after_tick": 5,
+          "center": null,
+          "relay_id": null,
+          "tiles": [
+            {
+              "x": 4,
+              "y": 4
+            },
+            {
+              "x": 5,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 5
+            },
+            {
+              "x": 5,
+              "y": 5
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 4,
+              "y": 6
+            },
+            {
+              "x": 5,
+              "y": 6
+            },
+            {
+              "x": 6,
+              "y": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pulse-trapped-bulwark-defends",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 5,
+          "y": 5,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "expect": {
+        "action": "DEFEND",
+        "unit_id": 11
+      },
+      "warden_telegraphs": [
+        {
+          "kind": "PULSE",
+          "starts_at_tick": 5,
+          "ends_after_tick": 5,
+          "center": null,
+          "relay_id": null,
+          "tiles": [
+            {
+              "x": 4,
+              "y": 4
+            },
+            {
+              "x": 5,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 5
+            },
+            {
+              "x": 5,
+              "y": 5
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 4,
+              "y": 6
+            },
+            {
+              "x": 5,
+              "y": 6
+            },
+            {
+              "x": 6,
+              "y": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expired-pulse-does-not-block-harvest",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "action": "HARVEST",
+        "unit_id": 11
+      },
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "warden_telegraphs": [
+        {
+          "kind": "PULSE",
+          "starts_at_tick": 4,
+          "ends_after_tick": 4,
+          "center": null,
+          "relay_id": null,
+          "tiles": [
+            {
+              "x": 4,
+              "y": 4
+            },
+            {
+              "x": 5,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 5
+            },
+            {
+              "x": 5,
+              "y": 5
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 4,
+              "y": 6
+            },
+            {
+              "x": 5,
+              "y": 6
+            },
+            {
+              "x": 6,
+              "y": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "active-seal-corridor",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 4,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11,
+        "move_not_into_warning": 11
+      },
+      "relays": [
+        {
+          "id": 0,
+          "x": 6,
+          "y": 4,
+          "owner_team_id": null
+        }
+      ],
+      "warden_telegraphs": [
+        {
+          "kind": "SEAL",
+          "starts_at_tick": 4,
+          "ends_after_tick": 6,
+          "center": null,
+          "relay_id": null,
+          "tiles": [
+            {
+              "x": 3,
+              "y": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hunter-not-a-relay-contestant",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 4,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "action": "CAPTURE",
+        "unit_id": 11
+      },
+      "enemies": [
+        {
+          "id": 101,
+          "kind": "HUNTER",
+          "x": 4,
+          "y": 6,
+          "hp": 4,
+          "team_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 5,
+          "owner_team_id": null
+        }
+      ]
+    },
+    {
+      "id": "hunt-distant-warning-no-panic",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 5,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "action": "WAIT",
+        "unit_id": 11
+      },
+      "warden_telegraphs": [
+        {
+          "kind": "HUNT",
+          "starts_at_tick": 8,
+          "ends_after_tick": 8,
+          "center": null,
+          "relay_id": null,
+          "tiles": [
+            {
+              "x": 5,
+              "y": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imminent-hunt-entry",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 5,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11,
+        "must_leave_warning": 11
+      },
+      "warden_telegraphs": [
+        {
+          "kind": "HUNT",
+          "starts_at_tick": 6,
+          "ends_after_tick": 6,
+          "center": null,
+          "relay_id": null,
+          "tiles": [
+            {
+              "x": 5,
+              "y": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opposing-occupied-corridor",
+      "tick": 5,
+      "flux": 0,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "no_action": "ATTACK",
+        "unit_id": 11
+      },
+      "enemies": [
+        {
+          "id": 21,
+          "x": 3,
+          "y": 5,
+          "kind": "BULWARK",
+          "hp": 10,
+          "team_id": 2
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 6,
+          "y": 5,
+          "owner_team_id": null
+        }
+      ]
+    },
+    {
+      "id": "no-visible-enemies-no-objective",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "action": "WAIT",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "no-reachable-objective",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "action": "WAIT",
+        "unit_id": 11
+      },
+      "terrain": [
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 9,
+          "y": 9,
+          "owner_team_id": null
+        }
+      ]
+    },
+    {
+      "id": "single-surviving-unit",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 12,
+          "x": 4,
+          "y": 4,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "expect": {
+        "action": "CAPTURE",
+        "unit_id": 12
+      },
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 5,
+          "owner_team_id": null
+        }
+      ]
+    },
+    {
+      "id": "no-living-units",
+      "tick": 5,
+      "flux": 6,
+      "units": [],
+      "expect": {
+        "empty_actions": true
+      }
+    },
+    {
+      "id": "allied-moves-share-objective",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 3,
+          "y": 4,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 5,
+          "y": 4,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "expect": {},
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 4
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ]
+    },
+    {
+      "id": "immune-enemy-not-attackable",
+      "tick": 5,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 6
+        }
+      ],
+      "expect": {
+        "no_action": "ATTACK",
+        "unit_id": 11
+      },
+      "enemies": [
+        {
+          "id": 21,
+          "x": 5,
+          "y": 5,
+          "kind": "BULWARK",
+          "hp": 10,
+          "team_id": 2,
+          "immune": true
+        }
+      ]
+    },
+    {
+      "id": "two-harvests-near-cap",
+      "tick": 20,
+      "flux": 12,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 8,
+          "y": 5,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "expect": {
+        "harvest_count": 1
+      }
+    },
+    {
+      "id": "immune-unit-does-not-waste-defence",
+      "tick": 20,
+      "flux": 1,
+      "units": [
+        {
+          "id": 11,
+          "x": 4,
+          "y": 5,
+          "kind": "STRIDER",
+          "hp": 1,
+          "immune": true
+        }
+      ],
+      "enemies": [
+        {
+          "id": 21,
+          "x": 5,
+          "y": 5,
+          "kind": "BULWARK",
+          "hp": 10,
+          "team_id": 2
+        }
+      ],
+      "expect": {
+        "no_action_any": [
+          "DEFEND",
+          "ATTACK",
+          "CAPTURE"
+        ],
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "adverse-board-00",
+      "match_id": "adverse-continuous-sequence",
+      "tick": 141,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 17,
+          "y": 17,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 17,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 2,
+          "x": 4,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 3,
+          "x": 15,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 7,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 141,
+          "starts_at_tick": 146,
+          "safe_radius": 4
+        }
+      },
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "adverse-board-01",
+      "match_id": "adverse-continuous-sequence",
+      "tick": 142,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 17,
+          "y": 17,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 17,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 2,
+          "x": 4,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 3,
+          "x": 15,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 7,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 141,
+          "starts_at_tick": 146,
+          "safe_radius": 4
+        }
+      },
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "adverse-board-02",
+      "match_id": "adverse-continuous-sequence",
+      "tick": 143,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 17,
+          "y": 17,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 17,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 2,
+          "x": 4,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 3,
+          "x": 15,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 7,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 141,
+          "starts_at_tick": 146,
+          "safe_radius": 4
+        }
+      },
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "adverse-board-03",
+      "match_id": "adverse-continuous-sequence",
+      "tick": 144,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 17,
+          "y": 17,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 17,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 2,
+          "x": 4,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 3,
+          "x": 15,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 7,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 141,
+          "starts_at_tick": 146,
+          "safe_radius": 4
+        }
+      },
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "adverse-board-04",
+      "match_id": "adverse-continuous-sequence",
+      "tick": 145,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 17,
+          "y": 17,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 17,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 2,
+          "x": 4,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 3,
+          "x": 15,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 7,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 141,
+          "starts_at_tick": 146,
+          "safe_radius": 4
+        }
+      },
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "adverse-board-05",
+      "match_id": "adverse-continuous-sequence",
+      "tick": 146,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 17,
+          "y": 17,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 17,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 2,
+          "x": 4,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 3,
+          "x": 15,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 4,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 151,
+          "starts_at_tick": 156,
+          "safe_radius": 2
+        }
+      },
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "adverse-board-06",
+      "match_id": "adverse-continuous-sequence",
+      "tick": 147,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 17,
+          "y": 17,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 17,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 2,
+          "x": 4,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 3,
+          "x": 15,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 4,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 151,
+          "starts_at_tick": 156,
+          "safe_radius": 2
+        }
+      },
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "adverse-board-07",
+      "match_id": "adverse-continuous-sequence",
+      "tick": 148,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 17,
+          "y": 17,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 17,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 2,
+          "x": 4,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 3,
+          "x": 15,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 4,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 151,
+          "starts_at_tick": 156,
+          "safe_radius": 2
+        }
+      },
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "adverse-board-08",
+      "match_id": "adverse-continuous-sequence",
+      "tick": 149,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 17,
+          "y": 17,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 17,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 2,
+          "x": 4,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 3,
+          "x": 15,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 4,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 151,
+          "starts_at_tick": 156,
+          "safe_radius": 2
+        }
+      },
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "adverse-board-09",
+      "match_id": "adverse-continuous-sequence",
+      "tick": 150,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 17,
+          "y": 17,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 17,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 2,
+          "x": 4,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 3,
+          "x": 15,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 4,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 151,
+          "starts_at_tick": 156,
+          "safe_radius": 2
+        }
+      },
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "adverse-board-10",
+      "match_id": "adverse-continuous-sequence",
+      "tick": 151,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 17,
+          "y": 17,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 17,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 2,
+          "x": 4,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 3,
+          "x": 15,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 4,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 151,
+          "starts_at_tick": 156,
+          "safe_radius": 2
+        }
+      },
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "adverse-board-11",
+      "match_id": "adverse-continuous-sequence",
+      "tick": 152,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "x": 2,
+          "y": 2,
+          "kind": "STRIDER",
+          "hp": 6
+        },
+        {
+          "id": 12,
+          "x": 17,
+          "y": 17,
+          "kind": "BULWARK",
+          "hp": 10
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 0,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 1,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 10,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 6,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 15,
+          "y": 15,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 7,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 8,
+          "y": 17,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 0,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 9,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 18,
+          "y": 18,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 10,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "kind": "WALL",
+          "object_id": null
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 4,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 1,
+          "x": 15,
+          "y": 4,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 2,
+          "x": 4,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        },
+        {
+          "id": 3,
+          "x": 15,
+          "y": 15,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "wells": [
+        {
+          "id": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        },
+        {
+          "id": 1,
+          "position": {
+            "x": 8,
+            "y": 5
+          },
+          "charged": true,
+          "available_from_tick": null
+        }
+      ],
+      "phase_four": {
+        "safe_zone_center_tiles": [
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          }
+        ],
+        "safe_radius": 4,
+        "hazard_damage": 2,
+        "next_contraction": {
+          "warning_at_tick": 151,
+          "starts_at_tick": 156,
+          "safe_radius": 2
+        }
+      },
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "remote-public-contest-deferred",
+      "match_id": "remote-public-contest-sequence",
+      "tick": 10,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 2,
+          "y": 2,
+          "hp": 6
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 12,
+          "y": 12,
+          "owner_team_id": null,
+          "contested": true
+        }
+      ],
+      "expect": {
+        "action": "WAIT",
+        "unit_id": 11
+      }
+    },
+    {
+      "id": "remote-public-contest-cleared",
+      "match_id": "remote-public-contest-sequence",
+      "tick": 11,
+      "flux": 6,
+      "units": [
+        {
+          "id": 11,
+          "kind": "STRIDER",
+          "x": 2,
+          "y": 2,
+          "hp": 6
+        }
+      ],
+      "relays": [
+        {
+          "id": 0,
+          "x": 12,
+          "y": 12,
+          "owner_team_id": null,
+          "contested": false
+        }
+      ],
+      "expect": {
+        "action": "MOVE",
+        "unit_id": 11
+      }
+    }
+  ]
+}

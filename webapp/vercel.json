@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/simulate.py": {
+      "maxDuration": 60,
+      "includeFiles": "api/_lib/**",
+      "excludeFiles": "{src/**,public/**,tests/**,scripts/**,node_modules/**}"
+    },
+    "api/health.py": {
+      "maxDuration": 10,
+      "excludeFiles": "{src/**,public/**,tests/**,scripts/**,node_modules/**,api/_lib/**}"
+    }
+  }
+}

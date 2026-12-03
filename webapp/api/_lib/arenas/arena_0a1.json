@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.4.5-compat",
+  "arena_id": "hollow_01",
+  "name": "Hollow Manor — Grand Foyer",
+  "dimensions": { "width": 20, "height": 20 },
+  "terrain": [
+    "####################",
+    "#....R......R......#",
+    "#..................#",
+    "#..W....##....W....#",
+    "#.......##.........#",
+    "#..................#",
+    "#....W........W....#",
+    "#..................#",
+    "#........##........#",
+    "#...R....##....R...#",
+    "#........##........#",
+    "#..................#",
+    "#....W........W....#",
+    "#..................#",
+    "#..W....##....W....#",
+    "#.......##.........#",
+    "#..................#",
+    "#....R......R......#",
+    "#..................#",
+    "####################"
+  ],
+  "spawns": [
+    { "team_id": 0, "unit_id": "t0_strider", "kind": "STRIDER", "x": 1, "y": 1 },
+    { "team_id": 0, "unit_id": "t0_bulwark", "kind": "BULWARK", "x": 2, "y": 1 },
+    { "team_id": 1, "unit_id": "t1_strider", "kind": "STRIDER", "x": 18, "y": 1 },
+    { "team_id": 1, "unit_id": "t1_bulwark", "kind": "BULWARK", "x": 17, "y": 1 },
+    { "team_id": 2, "unit_id": "t2_strider", "kind": "STRIDER", "x": 1, "y": 18 },
+    { "team_id": 2, "unit_id": "t2_bulwark", "kind": "BULWARK", "x": 2, "y": 18 },
+    { "team_id": 3, "unit_id": "t3_strider", "kind": "STRIDER", "x": 18, "y": 18 },
+    { "team_id": 3, "unit_id": "t3_bulwark", "kind": "BULWARK", "x": 17, "y": 18 }
+  ],
+  "relays": [
+    { "relay_id": "R1", "x": 5, "y": 1 },
+    { "relay_id": "R2", "x": 14, "y": 1 },
+    { "relay_id": "R3", "x": 5, "y": 18 },
+    { "relay_id": "R4", "x": 14, "y": 18 }
+  ],
+  "flux_wells": [
+    { "well_id": "W1", "x": 3, "y": 3 },
+    { "well_id": "W2", "x": 10, "y": 3 },
+    { "well_id": "W3", "x": 16, "y": 3 },
+    { "well_id": "W4", "x": 5, "y": 6 },
+    { "well_id": "W5", "x": 14, "y": 6 },
+    { "well_id": "W6", "x": 3, "y": 12 },
+    { "well_id": "W7", "x": 10, "y": 12 },
+    { "well_id": "W8", "x": 16, "y": 12 }
+  ],
+  "hunters": [
+    { "x": 10, "y": 8 },
+    { "x": 10, "y": 11 }
+  ],
+  "max_ticks": 160
+}

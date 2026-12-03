@@ -1,0 +1,1260 @@
+{
+ "hero": "agentXv2",
+ "leaderboard": [
+  {
+   "label": "agentX",
+   "matches": 48,
+   "avg_place": 1.7708333333333333,
+   "avg_points": 3.2291666666666665,
+   "wins": 0.5416666666666666,
+   "avg_relay": 63.916666666666664,
+   "avg_hp": 9.0,
+   "avg_deaths": 0.75,
+   "survive": 0.9583333333333334,
+   "avg_ms": 118.49544040200924,
+   "max_ms": 450.63456400021096,
+   "problems": 0
+  },
+  {
+   "label": "agentV5",
+   "matches": 48,
+   "avg_place": 2.5625,
+   "avg_points": 2.4375,
+   "wins": 0.125,
+   "avg_relay": 46.9375,
+   "avg_hp": 7.6875,
+   "avg_deaths": 1.125,
+   "survive": 0.9375,
+   "avg_ms": 129.96572025942206,
+   "max_ms": 481.3422309998714,
+   "problems": 0
+  },
+  {
+   "label": "agentXv2",
+   "matches": 48,
+   "avg_place": 2.5833333333333335,
+   "avg_points": 2.4166666666666665,
+   "wins": 0.1875,
+   "avg_relay": 48.291666666666664,
+   "avg_hp": 8.854166666666666,
+   "avg_deaths": 0.625,
+   "survive": 0.9583333333333334,
+   "avg_ms": 126.06944621768007,
+   "max_ms": 611.0337860009167,
+   "problems": 0
+  },
+  {
+   "label": "starter",
+   "matches": 48,
+   "avg_place": 3.0833333333333335,
+   "avg_points": 1.9166666666666667,
+   "wins": 0.14583333333333334,
+   "avg_relay": 45.145833333333336,
+   "avg_hp": 3.9166666666666665,
+   "avg_deaths": 2.125,
+   "survive": 0.625,
+   "avg_ms": 13.685720538797215,
+   "max_ms": 129.74498399853474,
+   "problems": 0
+  }
+ ],
+ "problems": [
+  {
+   "tag": "ZONE_DAMAGE",
+   "matches": 9,
+   "share": 0.1875,
+   "avg_place_with": 3.2222222222222223,
+   "avg_place_without": 2.4358974358974357,
+   "impact": 7.07692307692308,
+   "examples": [
+    "a02_h1_m0002",
+    "a01_h3_m0001",
+    "a01_h2_m0001"
+   ]
+  },
+  {
+   "tag": "DIED_OUTSIDE_ZONE",
+   "matches": 7,
+   "share": 0.14583333333333334,
+   "avg_place_with": 3.4285714285714284,
+   "avg_place_without": 2.4390243902439024,
+   "impact": 6.926829268292682,
+   "examples": [
+    "a01_h2_m0001",
+    "a03_h0_m0007",
+    "a00_h1_m0008"
+   ]
+  },
+  {
+   "tag": "LOST_DUEL",
+   "matches": 16,
+   "share": 0.3333333333333333,
+   "avg_place_with": 2.8125,
+   "avg_place_without": 2.46875,
+   "impact": 5.5,
+   "examples": [
+    "a02_h0_m0002",
+    "a03_h2_m0003",
+    "a00_h2_m0000"
+   ]
+  },
+  {
+   "tag": "HERO_ELIMINATED",
+   "matches": 2,
+   "share": 0.041666666666666664,
+   "avg_place_with": 4.0,
+   "avg_place_without": 2.5217391304347827,
+   "impact": 2.9565217391304346,
+   "examples": [
+    "a00_h1_m0008",
+    "a00_h3_m0008"
+   ]
+  },
+  {
+   "tag": "DIED_TO_PULSE",
+   "matches": 2,
+   "share": 0.041666666666666664,
+   "avg_place_with": 4.0,
+   "avg_place_without": 2.5217391304347827,
+   "impact": 2.9565217391304346,
+   "examples": [
+    "a00_h3_m0008",
+    "a02_h0_m0010"
+   ]
+  },
+  {
+   "tag": "DIED_SPLIT",
+   "matches": 2,
+   "share": 0.041666666666666664,
+   "avg_place_with": 4.0,
+   "avg_place_without": 2.5217391304347827,
+   "impact": 2.9565217391304346,
+   "examples": [
+    "a00_h1_m0008",
+    "a00_h3_m0008"
+   ]
+  },
+  {
+   "tag": "FLUX_WASTED",
+   "matches": 47,
+   "share": 0.9791666666666666,
+   "avg_place_with": 2.617021276595745,
+   "avg_place_without": 1.0,
+   "impact": 1.5833333333333317,
+   "examples": [
+    "a02_h2_m0002",
+    "a03_h0_m0003",
+    "a00_h1_m0000"
+   ]
+  },
+  {
+   "tag": "BLOCKED_MOVES",
+   "matches": 1,
+   "share": 0.020833333333333332,
+   "avg_place_with": 3.0,
+   "avg_place_without": 2.574468085106383,
+   "impact": 0.4255319148936172,
+   "examples": [
+    "a00_h2_m0000"
+   ]
+  },
+  {
+   "tag": "PULSE_DAMAGE",
+   "matches": 8,
+   "share": 0.16666666666666666,
+   "avg_place_with": 2.625,
+   "avg_place_without": 2.575,
+   "impact": 0.3999999999999986,
+   "examples": [
+    "a02_h0_m0002",
+    "a00_h3_m0000",
+    "a01_h2_m0005"
+   ]
+  },
+  {
+   "tag": "RELAYS_LOST",
+   "matches": 48,
+   "share": 1.0,
+   "avg_place_with": 2.5833333333333335,
+   "avg_place_without": null,
+   "impact": 0.0,
+   "examples": [
+    "a02_h2_m0002",
+    "a03_h0_m0003",
+    "a00_h1_m0000"
+   ]
+  },
+  {
+   "tag": "OSCILLATING",
+   "matches": 9,
+   "share": 0.1875,
+   "avg_place_with": 2.5555555555555554,
+   "avg_place_without": 2.58974358974359,
+   "impact": -0.3076923076923106,
+   "examples": [
+    "a00_h0_m0000",
+    "a01_h2_m0001",
+    "a00_h1_m0004"
+   ]
+  },
+  {
+   "tag": "OUTNUMBERED",
+   "matches": 2,
+   "share": 0.041666666666666664,
+   "avg_place_with": 2.0,
+   "avg_place_without": 2.608695652173913,
+   "impact": -1.2173913043478262,
+   "examples": [
+    "a01_h0_m0005",
+    "a01_h1_m0005"
+   ]
+  },
+  {
+   "tag": "KILLED_BY_HUNTER",
+   "matches": 3,
+   "share": 0.0625,
+   "avg_place_with": 2.0,
+   "avg_place_without": 2.6222222222222222,
+   "impact": -1.8666666666666667,
+   "examples": [
+    "a03_h2_m0003",
+    "a00_h1_m0008",
+    "a00_h0_m0008"
+   ]
+  }
+ ],
+ "field": {
+  "relay_points": [
+   48.291666666666664,
+   52.0
+  ],
+  "captures": [
+   15.104166666666666,
+   16.958333333333332
+  ],
+  "harvests": [
+   1.0625,
+   3.1458333333333335
+  ],
+  "dmg_dealt": [
+   6.3125,
+   9.166666666666666
+  ],
+  "dmg_taken_ATTACK": [
+   4.979166666666667,
+   9.17361111111111
+  ],
+  "dmg_taken_HUNTER": [
+   1.6875,
+   3.111111111111111
+  ],
+  "dmg_taken_PULSE": [
+   1.2083333333333333,
+   0.7430555555555556
+  ],
+  "dmg_taken_ZONE": [
+   1.7083333333333333,
+   1.75
+  ],
+  "player_deaths": [
+   0.625,
+   1.3333333333333333
+  ],
+  "flux_wasted": [
+   23.125,
+   19.583333333333332
+  ],
+  "invalid_total": [
+   0.0,
+   0.0
+  ],
+  "moves_blocked": [
+   2.4166666666666665,
+   5.8125
+  ],
+  "wait_both": [
+   0.4583333333333333,
+   0.1597222222222222
+  ],
+  "low_flux_ticks": [
+   0.4583333333333333,
+   1.6458333333333333
+  ],
+  "relays_lost": [
+   13.895833333333334,
+   16.02777777777778
+  ]
+ },
+ "breakdown": {
+  "seat (spawn corner)": {
+   "team 2": [
+    12,
+    2.5
+   ],
+   "team 0": [
+    12,
+    3.1666666666666665
+   ],
+   "team 1": [
+    12,
+    2.3333333333333335
+   ],
+   "team 3": [
+    12,
+    2.3333333333333335
+   ]
+  },
+  "arena": {
+   "EXTREME_MANOR_02": [
+    12,
+    2.3333333333333335
+   ],
+   "EXTREME_MANOR_03": [
+    12,
+    2.8333333333333335
+   ],
+   "EXTREME_MANOR_01": [
+    12,
+    2.8333333333333335
+   ],
+   "Hollow Manor - Basic": [
+    12,
+    2.3333333333333335
+   ]
+  },
+  "opponent present": {
+   "starter": [
+    48,
+    2.5833333333333335
+   ],
+   "agentX": [
+    48,
+    2.5833333333333335
+   ],
+   "agentV5": [
+    48,
+    2.5833333333333335
+   ]
+  }
+ },
+ "bad_matches": [
+  {
+   "match": "a00_h0_m0000",
+   "arena": "EXTREME_MANOR_01",
+   "seat": 0,
+   "place": 3,
+   "relay_points": 53,
+   "opponents": [
+    "agentX",
+    "agentV5",
+    "starter"
+   ],
+   "tags": [
+    [
+     "RELAYS_LOST",
+     "6 flipped at ticks [14, 23, 26, 87, 88, 115]",
+     14
+    ],
+    [
+     "FLUX_WASTED",
+     "19 Flux lost at cap",
+     null
+    ],
+    [
+     "OSCILLATING",
+     "15 bounces starting tick 45",
+     45
+    ]
+   ],
+   "files": {
+    "trace": "traces/a00_h0_m0000.txt",
+    "repro": [
+     "repro/a00_h0_m0000_t014.json",
+     "repro/a00_h0_m0000_t045.json"
+    ]
+   }
+  },
+  {
+   "match": "a00_h0_m0004",
+   "arena": "EXTREME_MANOR_01",
+   "seat": 0,
+   "place": 4,
+   "relay_points": 24,
+   "opponents": [
+    "agentV5",
+    "starter",
+    "agentX"
+   ],
+   "tags": [
+    [
+     "LOST_DUEL",
+     "BULWARK 12 at (12, 9) vs team ['3']",
+     160
+    ],
+    [
+     "RELAYS_LOST",
+     "10 flipped at ticks [30, 32, 39, 47, 63, 89]",
+     30
+    ],
+    [
+     "FLUX_WASTED",
+     "31 Flux lost at cap",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a00_h0_m0004.txt",
+    "repro": [
+     "repro/a00_h0_m0004_t030.json",
+     "repro/a00_h0_m0004_t160.json"
+    ]
+   }
+  },
+  {
+   "match": "a00_h1_m0000",
+   "arena": "EXTREME_MANOR_01",
+   "seat": 1,
+   "place": 4,
+   "relay_points": 29,
+   "opponents": [
+    "agentX",
+    "agentV5",
+    "starter"
+   ],
+   "tags": [
+    [
+     "RELAYS_LOST",
+     "14 flipped at ticks [19, 38, 51, 61, 61, 73]",
+     19
+    ],
+    [
+     "FLUX_WASTED",
+     "22 Flux lost at cap",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a00_h1_m0000.txt",
+    "repro": [
+     "repro/a00_h1_m0000_t019.json"
+    ]
+   }
+  },
+  {
+   "match": "a00_h1_m0008",
+   "arena": "EXTREME_MANOR_01",
+   "seat": 1,
+   "place": 4,
+   "relay_points": 46,
+   "opponents": [
+    "starter",
+    "agentX",
+    "agentV5"
+   ],
+   "tags": [
+    [
+     "HERO_ELIMINATED",
+     "eliminated at tick 148",
+     148
+    ],
+    [
+     "LOST_DUEL",
+     "STRIDER 21 at (14, 6) vs team ['3']",
+     136
+    ],
+    [
+     "DIED_OUTSIDE_ZONE",
+     "STRIDER 21 at (5, 12) outside safe zone {'ZONE': 2}",
+     147
+    ],
+    [
+     "DIED_SPLIT",
+     "STRIDER 21 at (5, 12), ally 15 tiles away",
+     147
+    ],
+    [
+     "DIED_OUTSIDE_ZONE",
+     "BULWARK 22 at (16, 7) outside safe zone {'HUNTER': 1, 'ZONE': 2}",
+     148
+    ],
+    [
+     "KILLED_BY_HUNTER",
+     "BULWARK 22 at (16, 7) {'HUNTER': 1, 'ZONE': 2}",
+     148
+    ],
+    [
+     "RELAYS_LOST",
+     "17 flipped at ticks [22, 23, 25, 33, 36, 42]",
+     22
+    ],
+    [
+     "FLUX_WASTED",
+     "16 Flux lost at cap",
+     null
+    ],
+    [
+     "PULSE_DAMAGE",
+     "2 hits, 4 dmg",
+     null
+    ],
+    [
+     "ZONE_DAMAGE",
+     "5 hits, 10 dmg",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a00_h1_m0008.txt",
+    "repro": [
+     "repro/a00_h1_m0008_t022.json",
+     "repro/a00_h1_m0008_t136.json",
+     "repro/a00_h1_m0008_t147.json",
+     "repro/a00_h1_m0008_t148.json"
+    ]
+   }
+  },
+  {
+   "match": "a00_h2_m0000",
+   "arena": "EXTREME_MANOR_01",
+   "seat": 2,
+   "place": 3,
+   "relay_points": 46,
+   "opponents": [
+    "agentX",
+    "agentV5",
+    "starter"
+   ],
+   "tags": [
+    [
+     "LOST_DUEL",
+     "STRIDER 31 at (12, 10) vs team ['0']",
+     157
+    ],
+    [
+     "RELAYS_LOST",
+     "12 flipped at ticks [18, 21, 30, 38, 56, 56]",
+     18
+    ],
+    [
+     "FLUX_WASTED",
+     "25 Flux lost at cap",
+     null
+    ],
+    [
+     "BLOCKED_MOVES",
+     "30 failed MOVEs",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a00_h2_m0000.txt",
+    "repro": [
+     "repro/a00_h2_m0000_t018.json",
+     "repro/a00_h2_m0000_t157.json"
+    ]
+   }
+  },
+  {
+   "match": "a00_h2_m0008",
+   "arena": "EXTREME_MANOR_01",
+   "seat": 2,
+   "place": 4,
+   "relay_points": 17,
+   "opponents": [
+    "starter",
+    "agentX",
+    "agentV5"
+   ],
+   "tags": [
+    [
+     "LOST_DUEL",
+     "STRIDER 31 at (14, 6) vs team ['0']",
+     138
+    ],
+    [
+     "DIED_OUTSIDE_ZONE",
+     "STRIDER 31 at (10, 3) outside safe zone {'ZONE': 2}",
+     147
+    ],
+    [
+     "RELAYS_LOST",
+     "11 flipped at ticks [15, 33, 35, 42, 59, 67]",
+     15
+    ],
+    [
+     "FLUX_WASTED",
+     "25 Flux lost at cap",
+     null
+    ],
+    [
+     "ZONE_DAMAGE",
+     "3 hits, 6 dmg",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a00_h2_m0008.txt",
+    "repro": [
+     "repro/a00_h2_m0008_t015.json",
+     "repro/a00_h2_m0008_t138.json",
+     "repro/a00_h2_m0008_t147.json"
+    ]
+   }
+  },
+  {
+   "match": "a00_h3_m0008",
+   "arena": "EXTREME_MANOR_01",
+   "seat": 3,
+   "place": 4,
+   "relay_points": 51,
+   "opponents": [
+    "starter",
+    "agentX",
+    "agentV5"
+   ],
+   "tags": [
+    [
+     "HERO_ELIMINATED",
+     "eliminated at tick 156",
+     156
+    ],
+    [
+     "DIED_TO_PULSE",
+     "BULWARK 42 at (5, 9) stood in announced PULSE area {'PULSE': 2}",
+     141
+    ],
+    [
+     "LOST_DUEL",
+     "STRIDER 41 at (9, 7) vs team ['0']",
+     155
+    ],
+    [
+     "DIED_SPLIT",
+     "STRIDER 41 at (9, 7), ally 13 tiles away",
+     155
+    ],
+    [
+     "DIED_OUTSIDE_ZONE",
+     "BULWARK 42 at (15, 13) outside safe zone {'ZONE': 2}",
+     156
+    ],
+    [
+     "RELAYS_LOST",
+     "14 flipped at ticks [18, 19, 26, 28, 35, 45]",
+     18
+    ],
+    [
+     "FLUX_WASTED",
+     "15 Flux lost at cap",
+     null
+    ],
+    [
+     "PULSE_DAMAGE",
+     "3 hits, 6 dmg",
+     null
+    ],
+    [
+     "ZONE_DAMAGE",
+     "5 hits, 10 dmg",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a00_h3_m0008.txt",
+    "repro": [
+     "repro/a00_h3_m0008_t018.json",
+     "repro/a00_h3_m0008_t141.json",
+     "repro/a00_h3_m0008_t155.json",
+     "repro/a00_h3_m0008_t156.json"
+    ]
+   }
+  },
+  {
+   "match": "a01_h0_m0001",
+   "arena": "Hollow Manor - Basic",
+   "seat": 0,
+   "place": 4,
+   "relay_points": 40,
+   "opponents": [
+    "agentV5",
+    "starter",
+    "agentX"
+   ],
+   "tags": [
+    [
+     "LOST_DUEL",
+     "STRIDER 11 at (10, 8) vs team ['3']",
+     154
+    ],
+    [
+     "RELAYS_LOST",
+     "13 flipped at ticks [44, 64, 72, 83, 84, 99]",
+     44
+    ],
+    [
+     "FLUX_WASTED",
+     "18 Flux lost at cap",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a01_h0_m0001.txt",
+    "repro": [
+     "repro/a01_h0_m0001_t044.json",
+     "repro/a01_h0_m0001_t154.json"
+    ]
+   }
+  },
+  {
+   "match": "a01_h0_m0009",
+   "arena": "Hollow Manor - Basic",
+   "seat": 0,
+   "place": 4,
+   "relay_points": 20,
+   "opponents": [
+    "agentX",
+    "agentV5",
+    "starter"
+   ],
+   "tags": [
+    [
+     "RELAYS_LOST",
+     "7 flipped at ticks [20, 27, 35, 45, 72, 104]",
+     20
+    ],
+    [
+     "FLUX_WASTED",
+     "30 Flux lost at cap",
+     null
+    ],
+    [
+     "OSCILLATING",
+     "9 bounces starting tick 40",
+     40
+    ]
+   ],
+   "files": {
+    "trace": "traces/a01_h0_m0009.txt",
+    "repro": [
+     "repro/a01_h0_m0009_t020.json",
+     "repro/a01_h0_m0009_t040.json"
+    ]
+   }
+  },
+  {
+   "match": "a01_h2_m0001",
+   "arena": "Hollow Manor - Basic",
+   "seat": 2,
+   "place": 4,
+   "relay_points": 37,
+   "opponents": [
+    "agentV5",
+    "starter",
+    "agentX"
+   ],
+   "tags": [
+    [
+     "DIED_OUTSIDE_ZONE",
+     "BULWARK 32 at (11, 5) outside safe zone {'ZONE': 2}",
+     150
+    ],
+    [
+     "RELAYS_LOST",
+     "17 flipped at ticks [15, 22, 29, 40, 48, 59]",
+     15
+    ],
+    [
+     "FLUX_WASTED",
+     "25 Flux lost at cap",
+     null
+    ],
+    [
+     "OSCILLATING",
+     "17 bounces starting tick 15",
+     15
+    ],
+    [
+     "ZONE_DAMAGE",
+     "7 hits, 14 dmg",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a01_h2_m0001.txt",
+    "repro": [
+     "repro/a01_h2_m0001_t015.json",
+     "repro/a01_h2_m0001_t150.json"
+    ]
+   }
+  },
+  {
+   "match": "a01_h3_m0001",
+   "arena": "Hollow Manor - Basic",
+   "seat": 3,
+   "place": 3,
+   "relay_points": 37,
+   "opponents": [
+    "agentV5",
+    "starter",
+    "agentX"
+   ],
+   "tags": [
+    [
+     "LOST_DUEL",
+     "BULWARK 42 at (13, 10) vs team ['2']",
+     148
+    ],
+    [
+     "RELAYS_LOST",
+     "25 flipped at ticks [14, 17, 23, 28, 31, 35]",
+     14
+    ],
+    [
+     "FLUX_WASTED",
+     "12 Flux lost at cap",
+     null
+    ],
+    [
+     "ZONE_DAMAGE",
+     "3 hits, 6 dmg",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a01_h3_m0001.txt",
+    "repro": [
+     "repro/a01_h3_m0001_t014.json",
+     "repro/a01_h3_m0001_t148.json"
+    ]
+   }
+  },
+  {
+   "match": "a02_h0_m0006",
+   "arena": "EXTREME_MANOR_02",
+   "seat": 0,
+   "place": 3,
+   "relay_points": 34,
+   "opponents": [
+    "agentX",
+    "agentV5",
+    "starter"
+   ],
+   "tags": [
+    [
+     "RELAYS_LOST",
+     "13 flipped at ticks [14, 22, 25, 33, 55, 66]",
+     14
+    ],
+    [
+     "FLUX_WASTED",
+     "28 Flux lost at cap",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a02_h0_m0006.txt",
+    "repro": [
+     "repro/a02_h0_m0006_t014.json"
+    ]
+   }
+  },
+  {
+   "match": "a02_h0_m0010",
+   "arena": "EXTREME_MANOR_02",
+   "seat": 0,
+   "place": 4,
+   "relay_points": 30,
+   "opponents": [
+    "agentV5",
+    "starter",
+    "agentX"
+   ],
+   "tags": [
+    [
+     "DIED_TO_PULSE",
+     "STRIDER 11 at (8, 11) stood in announced PULSE area {'PULSE': 2}",
+     160
+    ],
+    [
+     "RELAYS_LOST",
+     "20 flipped at ticks [14, 19, 21, 26, 38, 46]",
+     14
+    ],
+    [
+     "FLUX_WASTED",
+     "15 Flux lost at cap",
+     null
+    ],
+    [
+     "PULSE_DAMAGE",
+     "2 hits, 4 dmg",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a02_h0_m0010.txt",
+    "repro": [
+     "repro/a02_h0_m0010_t014.json",
+     "repro/a02_h0_m0010_t160.json"
+    ]
+   }
+  },
+  {
+   "match": "a02_h1_m0006",
+   "arena": "EXTREME_MANOR_02",
+   "seat": 1,
+   "place": 4,
+   "relay_points": 31,
+   "opponents": [
+    "agentX",
+    "agentV5",
+    "starter"
+   ],
+   "tags": [
+    [
+     "LOST_DUEL",
+     "STRIDER 21 at (5, 13) vs team ['2']",
+     84
+    ],
+    [
+     "RELAYS_LOST",
+     "12 flipped at ticks [11, 20, 49, 64, 77, 86]",
+     11
+    ],
+    [
+     "FLUX_WASTED",
+     "30 Flux lost at cap",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a02_h1_m0006.txt",
+    "repro": [
+     "repro/a02_h1_m0006_t011.json",
+     "repro/a02_h1_m0006_t084.json"
+    ]
+   }
+  },
+  {
+   "match": "a02_h2_m0006",
+   "arena": "EXTREME_MANOR_02",
+   "seat": 2,
+   "place": 4,
+   "relay_points": 31,
+   "opponents": [
+    "agentX",
+    "agentV5",
+    "starter"
+   ],
+   "tags": [
+    [
+     "RELAYS_LOST",
+     "12 flipped at ticks [14, 22, 30, 31, 37, 44]",
+     14
+    ],
+    [
+     "FLUX_WASTED",
+     "22 Flux lost at cap",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a02_h2_m0006.txt",
+    "repro": [
+     "repro/a02_h2_m0006_t014.json"
+    ]
+   }
+  },
+  {
+   "match": "a03_h0_m0003",
+   "arena": "EXTREME_MANOR_03",
+   "seat": 0,
+   "place": 4,
+   "relay_points": 17,
+   "opponents": [
+    "agentX",
+    "agentV5",
+    "starter"
+   ],
+   "tags": [
+    [
+     "RELAYS_LOST",
+     "12 flipped at ticks [15, 21, 28, 42, 51, 56]",
+     15
+    ],
+    [
+     "FLUX_WASTED",
+     "30 Flux lost at cap",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a03_h0_m0003.txt",
+    "repro": [
+     "repro/a03_h0_m0003_t015.json"
+    ]
+   }
+  },
+  {
+   "match": "a03_h0_m0007",
+   "arena": "EXTREME_MANOR_03",
+   "seat": 0,
+   "place": 4,
+   "relay_points": 39,
+   "opponents": [
+    "agentV5",
+    "starter",
+    "agentX"
+   ],
+   "tags": [
+    [
+     "DIED_OUTSIDE_ZONE",
+     "BULWARK 12 at (12, 11) outside safe zone {'ZONE': 2}",
+     160
+    ],
+    [
+     "RELAYS_LOST",
+     "12 flipped at ticks [15, 19, 33, 49, 52, 66]",
+     15
+    ],
+    [
+     "FLUX_WASTED",
+     "30 Flux lost at cap",
+     null
+    ],
+    [
+     "ZONE_DAMAGE",
+     "5 hits, 10 dmg",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a03_h0_m0007.txt",
+    "repro": [
+     "repro/a03_h0_m0007_t015.json",
+     "repro/a03_h0_m0007_t160.json"
+    ]
+   }
+  },
+  {
+   "match": "a03_h0_m0011",
+   "arena": "EXTREME_MANOR_03",
+   "seat": 0,
+   "place": 3,
+   "relay_points": 42,
+   "opponents": [
+    "starter",
+    "agentX",
+    "agentV5"
+   ],
+   "tags": [
+    [
+     "RELAYS_LOST",
+     "12 flipped at ticks [15, 16, 23, 24, 35, 47]",
+     15
+    ],
+    [
+     "FLUX_WASTED",
+     "25 Flux lost at cap",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a03_h0_m0011.txt",
+    "repro": [
+     "repro/a03_h0_m0011_t015.json"
+    ]
+   }
+  },
+  {
+   "match": "a03_h1_m0011",
+   "arena": "EXTREME_MANOR_03",
+   "seat": 1,
+   "place": 3,
+   "relay_points": 49,
+   "opponents": [
+    "starter",
+    "agentX",
+    "agentV5"
+   ],
+   "tags": [
+    [
+     "LOST_DUEL",
+     "STRIDER 21 at (13, 11) vs team ['0']",
+     144
+    ],
+    [
+     "DIED_OUTSIDE_ZONE",
+     "STRIDER 21 at (5, 12) outside safe zone {'ZONE': 2}",
+     153
+    ],
+    [
+     "RELAYS_LOST",
+     "15 flipped at ticks [19, 23, 28, 32, 40, 54]",
+     19
+    ],
+    [
+     "FLUX_WASTED",
+     "14 Flux lost at cap",
+     null
+    ],
+    [
+     "ZONE_DAMAGE",
+     "3 hits, 6 dmg",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a03_h1_m0011.txt",
+    "repro": [
+     "repro/a03_h1_m0011_t019.json",
+     "repro/a03_h1_m0011_t144.json",
+     "repro/a03_h1_m0011_t153.json"
+    ]
+   }
+  },
+  {
+   "match": "a03_h2_m0007",
+   "arena": "EXTREME_MANOR_03",
+   "seat": 2,
+   "place": 4,
+   "relay_points": 34,
+   "opponents": [
+    "agentV5",
+    "starter",
+    "agentX"
+   ],
+   "tags": [
+    [
+     "RELAYS_LOST",
+     "16 flipped at ticks [13, 31, 35, 43, 48, 55]",
+     13
+    ],
+    [
+     "FLUX_WASTED",
+     "28 Flux lost at cap",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a03_h2_m0007.txt",
+    "repro": [
+     "repro/a03_h2_m0007_t013.json"
+    ]
+   }
+  },
+  {
+   "match": "a03_h2_m0011",
+   "arena": "EXTREME_MANOR_03",
+   "seat": 2,
+   "place": 3,
+   "relay_points": 44,
+   "opponents": [
+    "starter",
+    "agentX",
+    "agentV5"
+   ],
+   "tags": [
+    [
+     "RELAYS_LOST",
+     "10 flipped at ticks [24, 29, 51, 62, 70, 97]",
+     24
+    ],
+    [
+     "FLUX_WASTED",
+     "25 Flux lost at cap",
+     null
+    ],
+    [
+     "OSCILLATING",
+     "14 bounces starting tick 68",
+     68
+    ]
+   ],
+   "files": {
+    "trace": "traces/a03_h2_m0011.txt",
+    "repro": [
+     "repro/a03_h2_m0011_t024.json",
+     "repro/a03_h2_m0011_t068.json"
+    ]
+   }
+  },
+  {
+   "match": "a03_h3_m0007",
+   "arena": "EXTREME_MANOR_03",
+   "seat": 3,
+   "place": 3,
+   "relay_points": 24,
+   "opponents": [
+    "agentV5",
+    "starter",
+    "agentX"
+   ],
+   "tags": [
+    [
+     "LOST_DUEL",
+     "BULWARK 42 at (12, 8) vs team ['1']",
+     57
+    ],
+    [
+     "RELAYS_LOST",
+     "7 flipped at ticks [18, 29, 45, 68, 72, 73]",
+     18
+    ],
+    [
+     "FLUX_WASTED",
+     "22 Flux lost at cap",
+     null
+    ],
+    [
+     "OSCILLATING",
+     "24 bounces starting tick 107",
+     107
+    ]
+   ],
+   "files": {
+    "trace": "traces/a03_h3_m0007.txt",
+    "repro": [
+     "repro/a03_h3_m0007_t018.json",
+     "repro/a03_h3_m0007_t057.json",
+     "repro/a03_h3_m0007_t107.json"
+    ]
+   }
+  },
+  {
+   "match": "a03_h3_m0011",
+   "arena": "EXTREME_MANOR_03",
+   "seat": 3,
+   "place": 3,
+   "relay_points": 36,
+   "opponents": [
+    "starter",
+    "agentX",
+    "agentV5"
+   ],
+   "tags": [
+    [
+     "RELAYS_LOST",
+     "12 flipped at ticks [13, 22, 28, 36, 61, 77]",
+     13
+    ],
+    [
+     "FLUX_WASTED",
+     "32 Flux lost at cap",
+     null
+    ],
+    [
+     "PULSE_DAMAGE",
+     "2 hits, 4 dmg",
+     null
+    ]
+   ],
+   "files": {
+    "trace": "traces/a03_h3_m0011.txt",
+    "repro": [
+     "repro/a03_h3_m0011_t013.json"
+    ]
+   }
+  }
+ ]
+}

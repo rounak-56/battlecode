@@ -1,0 +1,163 @@
+# hero trace  match=a04_h2_m0030 arena=EXTREME_MANOR_04 seat=2 label=agentV5_tactical
+# format: tick | flux before->after | per unit: id pos hp  requested => final  -> end pos hp | events
+
+t001 | flux 6->6 | S31 (18, 1) hp6 MOVE S2 -> (18, 3) hp6 | B32 (17, 1) hp10 MOVE W1 -> (16, 1) hp10
+t002 | flux 6->6 | S31 (18, 3) hp6 MOVE S1 -> (18, 4) hp6 | B32 (16, 1) hp10 MOVE W1 -> (15, 1) hp10
+t003 | flux 6->7 | S31 (18, 4) hp6 MOVE W2 -> (16, 4) hp6 | B32 (15, 1) hp10 MOVE W1 -> (14, 1) hp10
+t004 | flux 7->7 | S31 (16, 4) hp6 MOVE W2 -> (14, 4) hp6 | B32 (14, 1) hp10 MOVE S1 -> (14, 2) hp10
+t005 | flux 7->6 | S31 (14, 4) hp6 CAPTURE r1 -> (14, 4) hp6 | B32 (14, 2) hp10 MOVE S1 -> (14, 3) hp10 | relay0 captured by team0; relay2 captured by team1; relay1 captured by team2; relay3 captured by team3
+t006 | flux 6->7 | S31 (14, 4) hp6 MOVE E1 -> (15, 4) hp6 | B32 (14, 3) hp10 MOVE E1 -> (15, 3) hp10
+t007 | flux 7->7 | S31 (15, 4) hp6 MOVE E1 -> (16, 4) hp6 | B32 (15, 3) hp10 MOVE E1 -> (16, 3) hp10
+t008 | flux 7->7 | S31 (16, 4) hp6 MOVE S2 -> (16, 6) hp6 | B32 (16, 3) hp10 MOVE N1 -> (16, 2) hp10
+t009 | flux 7->8 | S31 (16, 6) hp6 MOVE S2 -> (16, 8) hp6 | B32 (16, 2) hp10 MOVE N1 -> (16, 1) hp10
+t010 | flux 8->8 | S31 (16, 8) hp6 MOVE S1 -> (16, 9) hp6 | B32 (16, 1) hp10 MOVE W1 -> (15, 1) hp10 | warden PULSE [[12, 11]]...
+t011 | flux 8->8 | S31 (16, 9) hp6 MOVE N2 -> (16, 7) hp6 | B32 (15, 1) hp10 MOVE W1 -> (14, 1) hp10
+t012 | flux 8->9 | S31 (16, 7) hp6 MOVE N1 -> (16, 6) hp6 | B32 (14, 1) hp10 MOVE S1 -> (14, 2) hp10
+t013 | flux 9->9 | S31 (16, 6) hp6 MOVE S2 -> (16, 8) hp6 | B32 (14, 2) hp10 MOVE S1 -> (14, 3) hp10 | relay0 captured by team1; relay1 captured by team3
+t014 | flux 9->9 | S31 (16, 8) hp6 MOVE E1 -> (17, 8) hp6 | B32 (14, 3) hp10 MOVE S1 -> (14, 4) hp10
+t015 | flux 9->9 | B32 (14, 4) hp10 CAPTURE r1 -> (14, 4) hp10 | S31 (17, 8) hp6 MOVE E1 -> (18, 8) hp6 | relay1 captured by team2
+t016 | flux 9->9 | S31 (18, 8) hp6 MOVE W2 -> (16, 8) hp6 | B32 (14, 4) hp10 MOVE E1 -> (15, 4) hp10
+t017 | flux 9->9 | S31 (16, 8) hp6 MOVE N2 -> (16, 6) hp6 | B32 (15, 4) hp10 MOVE N1 -> (15, 3) hp10 | relay3 captured by team0
+t018 | flux 9->10 | S31 (16, 6) hp6 MOVE N2 -> (16, 4) hp6 | B32 (15, 3) hp10 MOVE W1 -> (14, 3) hp10 | relay1 captured by team3
+t019 | flux 10->10 | S31 (16, 4) hp6 MOVE S1 -> (16, 5) hp6 | B32 (14, 3) hp10 MOVE S1 -> (14, 4) hp10
+t020 | flux 10->9 | S31 (16, 5) hp6 MOVE W1 -> (15, 5) hp6 | B32 (14, 4) hp10 CAPTURE r1 -> (14, 4) hp10 | warden SEAL [[7, 10]]...; relay1 captured by team2
+t021 | flux 9->10 | S31 (15, 5) hp6 MOVE E1 -> (16, 5) hp6 | B32 (14, 4) hp10 MOVE E1 -> (15, 4) hp10
+t022 | flux 10->10 | S31 (16, 5) hp6 MOVE N2 -> (16, 3) hp6 | B32 (15, 4) hp10 MOVE E1 -> (16, 4) hp10 | relay0 captured by team0; relay3 captured by team1
+t023 | flux 10->10 | S31 (16, 3) hp6 MOVE W2 -> (14, 3) hp6 | B32 (16, 4) hp10 MOVE S1 -> (16, 5) hp10 | warden PULSE [[10, 8]]...
+t024 | flux 10->11 | S31 (14, 3) hp6 MOVE S1 -> (14, 4) hp6 | B32 (16, 5) hp10 MOVE W1 -> (15, 5) hp10 | relay1 captured by team3
+t025 | flux 11->11 | S31 (14, 4) hp6 MOVE N2 -> (14, 2) hp6 | B32 (15, 5) hp10 MOVE N1 -> (15, 4) hp10
+t026 | flux 11->11 | S31 (14, 2) hp6 MOVE S2 -> (14, 4) hp6 | B32 (15, 4) hp10 MOVE S1 -> (15, 5) hp10
+t027 | flux 11->11 | B32 (15, 5) hp10 CAPTURE r1 -> (15, 5) hp10 | S31 (14, 4) hp6 MOVE E2 -> (16, 4) hp6 | relay1 captured by team2
+t028 | flux 11->11 | S31 (16, 4) hp6 MOVE S2 -> (16, 6) hp6 | B32 (15, 5) hp10 MOVE E1 -> (16, 5) hp10 | relay0 captured by team1
+t029 | flux 11->11 | S31 (16, 6) hp6 MOVE S1 -> (16, 7) hp6 | B32 (16, 5) hp10 MOVE N1 -> (16, 4) hp10 | warden CORRUPT [[14, 14]]...; relay2 captured by team0
+t030 | flux 11->12 | S31 (16, 7) hp6 MOVE N2 -> (16, 5) hp6 | B32 (16, 4) hp10 MOVE N1 -> (16, 3) hp10
+t031 | flux 12->12 | S31 (16, 5) hp6 MOVE N1 -> (16, 4) hp6 | B32 (16, 3) hp10 MOVE W1 -> (15, 3) hp10 | warden PULSE [[13, 4]]...
+t032 | flux 12->12 | S31 (16, 4) hp6 MOVE S2 -> (16, 6) hp6 | B32 (15, 3) hp10 MOVE W1 -> (14, 3) hp10
+t033 | flux 12->13 | S31 (16, 6) hp6 MOVE N1 -> (16, 5) hp6 | B32 (14, 3) hp10 MOVE N1 -> (14, 2) hp10
+t034 | flux 13->13 | S31 (16, 5) hp6 MOVE W1 -> (15, 5) hp6 | B32 (14, 2) hp10 MOVE S1 -> (14, 3) hp10 | warden HUNT [[11, 18]]...; relay1 captured by team3
+t035 | flux 13->13 | S31 (15, 5) hp6 MOVE E1 -> (16, 5) hp6 | B32 (14, 3) hp10 MOVE S1 -> (14, 4) hp10
+t036 | flux 13->13 | S31 (16, 5) hp6 MOVE W1 -> (15, 5) hp6 | B32 (14, 4) hp10 CAPTURE r1 -> (14, 4) hp10 | relay0 captured by team0; relay1 captured by team2
+t037 | flux 13->13 | S31 (15, 5) hp6 MOVE E1 -> (16, 5) hp6 | B32 (14, 4) hp10 MOVE E1 -> (15, 4) hp10 | HUNTER_SPAWN {'pos': [11, 18]}
+t038 | flux 13->13 | S31 (16, 5) hp6 MOVE S2 -> (16, 7) hp6 | B32 (15, 4) hp10 MOVE E1 -> (16, 4) hp10 | REVIVE {'team': 1, 'unit': 22}; REVIVE {'team': 3, 'unit': 42}
+t039 | flux 13->14 | S31 (16, 7) hp6 MOVE S1 -> (16, 8) hp6 | B32 (16, 4) hp10 MOVE S1 -> (16, 5) hp10 | relay3 captured by team3
+t040 | flux 14->14 | S31 (16, 8) hp6 MOVE S2 -> (16, 10) hp6 | B32 (16, 5) hp10 MOVE S1 -> (16, 6) hp10
+t041 | flux 14->14 | S31 (16, 10) hp6 MOVE E1 -> (17, 10) hp6 | B32 (16, 6) hp10 MOVE S1 -> (16, 7) hp10 | relay0 captured by team1
+t042 | flux 14->14 | S31 (17, 10) hp6 MOVE S1 -> (17, 11) hp6 | B32 (16, 7) hp10 MOVE S1 -> (16, 8) hp10 | warden SEAL [[9, 8]]...
+t043 | flux 14->14 | S31 (17, 11) hp6 MOVE W2 -> (15, 11) hp6 | B32 (16, 8) hp10 MOVE S1 -> (16, 9) hp10
+t044 | flux 14->14 | S31 (15, 11) hp6 MOVE W1 -> (14, 11) hp6 | B32 (16, 9) hp10 MOVE S1 -> (16, 10) hp10 | relay1 captured by team3
+t045 | flux 14->14 | S31 (14, 11) hp6 MOVE S2 -> (14, 13) hp6 | B32 (16, 10) hp10 MOVE W1 -> (15, 10) hp10 | warden PULSE [[8, 9]]...
+t046 | flux 14->13 | S31 (14, 13) hp6 CAPTURE r3 -> (14, 13) hp6 | B32 (15, 10) hp10 MOVE S1 -> (15, 11) hp10 | relay2 captured by team1; relay3 captured by team2
+t047 | flux 13->13 | S31 (14, 13) hp6 MOVE N1 -> (14, 12) hp6 | B32 (15, 11) hp10 MOVE E1 -> (16, 11) hp10
+t048 | flux 13->14 | B32 (16, 11) hp10 MOVE N1 -> (16, 10) hp10 | S31 (14, 12) hp6 MOVE S1 -> (14, 13) hp6
+t049 | flux 14->14 | S31 (14, 13) hp6 MOVE N2 -> (14, 11) hp6 | B32 (16, 10) hp10 MOVE W1 -> (15, 10) hp10
+t050 | flux 14->14 | S31 (14, 11) hp6 MOVE E2 -> (16, 11) hp6 | B32 (15, 10) hp10 MOVE S1 -> (15, 11) hp10
+t051 | flux 14->14 | S31 (16, 11) hp6 MOVE E1 -> (17, 11) hp6 | B32 (15, 11) hp10 MOVE W1 -> (14, 11) hp10
+t052 | flux 14->13 | S31 (17, 11) hp6 MOVE N1 -> (17, 10) hp6 | B32 (14, 11) hp10 DEFEND -> (14, 11) hp10 | warden PULSE [[13, 11]]...; relay0 captured by team0
+t053 | flux 13->13 | B32 (14, 11) hp10 MOVE N1 -> (14, 10) hp10 | S31 (17, 10) hp6 MOVE W2 -> (15, 10) hp6
+t054 | flux 13->14 | S31 (15, 10) hp6 MOVE E1 -> (16, 10) hp6 | B32 (14, 10) hp10 MOVE W1 -> (13, 10) hp10
+t055 | flux 14->14 | S31 (16, 10) hp6 MOVE W2 -> (14, 10) hp6 | B32 (13, 10) hp10 MOVE N1 -> (13, 9) hp10 | relay1 captured by team0
+t056 | flux 14->14 | S31 (14, 10) hp6 MOVE W2 -> (12, 10) hp6 | B32 (13, 9) hp10 MOVE E1 -> (14, 9) hp10
+t057 | flux 14->14 | S31 (12, 10) hp6 MOVE N1 -> (12, 9) hp6 | B32 (14, 9) hp10 MOVE S1 -> (14, 10) hp10
+t058 | flux 14->14 | S31 (12, 9) hp6 MOVE W2 -> (10, 9) hp6 | B32 (14, 10) hp10 MOVE W1 -> (13, 10) hp10
+t059 | flux 14->14 | B32 (13, 10) hp10 MOVE N1 -> (13, 9) hp10 | S31 (10, 9) hp6 MOVE E1 -> (11, 9) hp6 | relay2 captured by team0; relay0 captured by team1; relay3 captured by team3
+t060 | flux 14->14 | S31 (11, 9) hp6 MOVE W2 -> (9, 9) hp6 | B32 (13, 9) hp10 MOVE W1 -> (12, 9) hp10 | warden CORRUPT [[14, 14]]...
+t061 | flux 14->14 | S31 (9, 9) hp6 MOVE W2 -> (7, 9) hp6 | B32 (12, 9) hp10 MOVE W1 -> (11, 9) hp10 | warden PULSE [[7, 5]]...
+t062 | flux 14->14 | S31 (7, 9) hp6 MOVE N1 -> (7, 8) hp6 | B32 (11, 9) hp10 MOVE E1 -> (12, 9) hp10 | relay2 captured by team3
+t063 | flux 14->14 | S31 (7, 8) hp6 MOVE N2 -> (7, 6) hp6 | B32 (12, 9) hp10 MOVE E1 -> (13, 9) hp10
+t064 | flux 14->14 | B32 (13, 9) hp10 MOVE W1 -> (12, 9) hp10 | S31 (7, 6) hp6 MOVE S2 -> (7, 8) hp6 | relay0 captured by team0
+t065 | flux 14->14 | S31 (7, 8) hp6 MOVE S1 -> (7, 9) hp6 | B32 (12, 9) hp10 MOVE S1 -> (12, 10) hp10 | warden SEAL [[4, 6]]...; relay1 captured by team1
+t066 | flux 14->14 | S31 (7, 9) hp6 MOVE W2 -> (5, 9) hp6 | B32 (12, 10) hp10 MOVE N1 -> (12, 9) hp10 | relay0 captured by team1
+t067 | flux 14->14 | S31 (5, 9) hp6 MOVE S1 -> (5, 10) hp6 | B32 (12, 9) hp10 MOVE S1 -> (12, 10) hp10
+t068 | flux 14->14 | S31 (5, 10) hp6 MOVE N2 -> (5, 8) hp6 | B32 (12, 10) hp10 MOVE E1 -> (13, 10) hp10 | relay1 captured by team3
+t069 | flux 14->14 | S31 (5, 8) hp6 MOVE N2 -> (5, 6) hp6 | B32 (13, 10) hp10 MOVE N1 -> (13, 9) hp10
+t070 | flux 14->13 | S31 (5, 6) hp6 CAPTURE r0 -> (5, 6) hp6 | B32 (13, 9) hp10 MOVE S1 -> (13, 10) hp10 | relay0 captured by team2
+t071 | flux 13->13 | B32 (13, 10) hp10 MOVE W1 -> (12, 10) hp10 | S31 (5, 6) hp6 MOVE E1 -> (6, 6) hp6 | relay2 captured by team0
+t072 | flux 13->14 | S31 (6, 6) hp6 MOVE E1 -> (7, 6) hp6 | B32 (12, 10) hp10 MOVE N1 -> (12, 9) hp10
+t073 | flux 14->14 | S31 (7, 6) hp6 MOVE W2 -> (5, 6) hp6 | B32 (12, 9) hp10 MOVE W1 -> (11, 9) hp10 | relay1 captured by team1; relay0 captured by team1
+t074 | flux 14->14 | S31 (5, 6) hp6 MOVE W2 -> (3, 6) hp6 | B32 (11, 9) hp10 MOVE W1 -> (10, 9) hp10 | relay3 captured by team0
+t075 | flux 14->14 | S31 (3, 6) hp6 MOVE E2 -> (5, 6) hp6 | B32 (10, 9) hp10 MOVE W1 -> (9, 9) hp10 | warden PULSE [[2, 4]]...
+t076 | flux 14->14 | S31 (5, 6) hp6 MOVE S2 -> (5, 8) hp6 | B32 (9, 9) hp10 MOVE W1 -> (8, 9) hp10 | warden HUNT [[17, 18]]...; relay1 captured by team3
+t077 | flux 14->14 | S31 (5, 8) hp6 MOVE N2 -> (5, 6) hp6 | B32 (8, 9) hp10 MOVE W1 -> (7, 9) hp10
+t078 | flux 14->14 | S31 (5, 6) hp6 CAPTURE r0 -> (5, 6) hp6 | B32 (7, 9) hp10 MOVE W1 -> (6, 9) hp10 | relay0 captured by team2; relay2 captured by team3
+t079 | flux 14->14 | S31 (5, 6) hp6 MOVE W1 -> (4, 6) hp6 | B32 (6, 9) hp10 MOVE W1 -> (5, 9) hp10 | HUNTER_SPAWN {'pos': [17, 18]}
+t080 | flux 14->14 | B32 (5, 9) hp10 MOVE S1 -> (5, 10) hp10 | S31 (4, 6) hp6 MOVE W1 -> (3, 6) hp6 | relay0 captured by team1
+t081 | flux 14->14 | B32 (5, 10) hp10 MOVE N1 -> (5, 9) hp10 | S31 (3, 6) hp6 MOVE S1 -> (3, 7) hp6 | relay3 captured by team3
+t082 | flux 14->14 | S31 (3, 7) hp6 MOVE N1 -> (3, 6) hp6 | B32 (5, 9) hp10 MOVE N1 -> (5, 8) hp10 | relay1 captured by team1
+t083 | flux 14->14 | B32 (5, 8) hp10 MOVE N1 -> (5, 7) hp10 | S31 (3, 6) hp6 MOVE E2 -> (5, 6) hp6
+t084 | flux 14->14 | S31 (5, 6) hp6 CAPTURE r0 -> (5, 6) hp6 | B32 (5, 7) hp10 MOVE S1 -> (5, 8) hp10 | relay0 captured by team2
+t085 | flux 14->14 | S31 (5, 6) hp6 MOVE E1 -> (6, 6) hp6 | B32 (5, 8) hp10 MOVE S1 -> (5, 9) hp10 | relay2 captured by team0
+t086 | flux 14->14 | B32 (5, 9) hp10 MOVE W1 -> (4, 9) hp10 | S31 (6, 6) hp6 MOVE E2 -> (8, 6) hp6 | relay3 captured by team0
+t087 | flux 14->14 | S31 (8, 6) hp6 MOVE E2 -> (10, 6) hp6 | B32 (4, 9) hp10 MOVE E1 -> (5, 9) hp10 | warden SEAL [[4, 8]]...
+t088 | flux 14->14 | S31 (10, 6) hp6 MOVE E2 -> (12, 6) hp6 | B32 (5, 9) hp10 MOVE S1 -> (5, 10) hp10 | warden PULSE [[15, 8]]...
+t089 | flux 14->14 | S31 (12, 6) hp6 MOVE N2 -> (12, 4) hp6 | B32 (5, 10) hp10 MOVE S1 -> (5, 11) hp10
+t090 | flux 14->14 | B32 (5, 11) hp10 MOVE S1 -> (5, 12) hp10 | S31 (12, 4) hp6 MOVE S1 -> (12, 5) hp6 | relay1 captured by team3
+t091 | flux 14->14 | B32 (5, 12) hp10 MOVE S1 -> (5, 13) hp10 | S31 (12, 5) hp6 MOVE S2 -> (12, 7) hp6 | warden CORRUPT [[14, 5]]...; relay0 captured by team1
+t092 | flux 14->13 | B32 (5, 13) hp10 CAPTURE r2 -> (5, 13) hp10 | S31 (12, 7) hp6 MOVE N2 -> (12, 5) hp6 | relay2 captured by team2
+t093 | flux 13->14 | S31 (12, 5) hp6 MOVE W2 -> (10, 5) hp6 | B32 (5, 13) hp10 MOVE E1 -> (6, 13) hp10
+t094 | flux 14->14 | S31 (10, 5) hp6 MOVE W2 -> (8, 5) hp6 | B32 (6, 13) hp10 MOVE S1 -> (6, 14) hp10
+t095 | flux 14->14 | S31 (8, 5) hp6 MOVE W2 -> (6, 5) hp6 | B32 (6, 14) hp10 MOVE S1 -> (6, 15) hp10
+t096 | flux 14->14 | S31 (6, 5) hp6 CAPTURE r0 -> (6, 5) hp6 | B32 (6, 15) hp10 MOVE W1 -> (5, 15) hp10 | relay2 captured by team0; relay0 captured by team2
+t097 | flux 14->14 | B32 (5, 15) hp10 MOVE E1 -> (6, 15) hp10 | S31 (6, 5) hp6 MOVE N2 -> (6, 3) hp6 | warden PULSE [[13, 8]]...
+t098 | flux 14->14 | B32 (6, 15) hp10 MOVE W1 -> (5, 15) hp10 | S31 (6, 3) hp6 MOVE E2 -> (8, 3) hp6 | relay3 captured by team1
+t099 | flux 14->14 | B32 (5, 15) hp10 CAPTURE r2 -> (5, 15) hp10 | S31 (8, 3) hp6 MOVE E2 -> (10, 3) hp6 | relay1 captured by team0; relay2 captured by team2
+t100 | flux 14->14 | S31 (10, 3) hp6 MOVE E2 -> (12, 3) hp6 | B32 (5, 15) hp10 MOVE E1 -> (6, 15) hp10
+t101 | flux 14->14 | S31 (12, 3) hp6 MOVE S2 -> (12, 5) hp6 | B32 (6, 15) hp10 MOVE S1 -> (6, 16) hp10
+t102 | flux 14->14 | S31 (12, 5) hp6 MOVE W2 -> (10, 5) hp6 | B32 (6, 16) hp10 MOVE S1 -> (6, 17) hp10
+t103 | flux 14->14 | S31 (10, 5) hp6 MOVE N2 -> (10, 3) hp6 | B32 (6, 17) hp10 MOVE E1 -> (7, 17) hp10 | REVIVE {'team': 0, 'unit': 11}
+t104 | flux 14->14 | S31 (10, 3) hp6 MOVE E2 -> (12, 3) hp6 | B32 (7, 17) hp10 MOVE E1 -> (8, 17) hp10 | warden HUNT [[7, 18]]...; relay0 captured by team1; relay2 captured by team3
+t105 | flux 14->14 | S31 (12, 3) hp6 MOVE N1 -> (12, 2) hp6 | B32 (8, 17) hp10 MOVE W1 -> (7, 17) hp10
+t106 | flux 14->14 | S31 (12, 2) hp6 MOVE E2 -> (14, 2) hp6 | B32 (7, 17) hp10 MOVE W1 -> (6, 17) hp10 | relay3 captured by team3
+t107 | flux 14->14 | S31 (14, 2) hp6 MOVE S2 -> (14, 4) hp6 | B32 (6, 17) hp10 MOVE N1 -> (6, 16) hp10 | HUNTER_SPAWN {'pos': [7, 18]}
+t108 | flux 14->14 | S31 (14, 4) hp6 CAPTURE r1 -> (14, 4) hp6 | B32 (6, 16) hp10 MOVE N1 -> (6, 15) hp10 | warden PULSE [[3, 3]]...; relay1 captured by team2
+t109 | flux 14->14 | B32 (6, 15) hp10 MOVE N1 -> (6, 14) hp10 | S31 (14, 4) hp6 MOVE E2 -> (16, 4) hp6 | warden SEAL [[11, 11]]...
+t110 | flux 14->13 | B32 (6, 14) hp10 CAPTURE r2 -> (6, 14) hp10 | S31 (16, 4) hp6 MOVE N1 -> (16, 3) hp6 | relay2 captured by team2
+t111 | flux 13->14 | B32 (6, 14) hp10 MOVE N1 -> (6, 13) hp10 | S31 (16, 3) hp6 MOVE S2 -> (16, 5) hp6 | relay0 captured by team0
+t112 | flux 14->14 | S31 (16, 5) hp6 MOVE W1 -> (15, 5) hp6 | B32 (6, 13) hp10 MOVE N1 -> (6, 12) hp10 | relay1 captured by team3
+t113 | flux 14->14 | B32 (6, 12) hp10 MOVE E1 -> (7, 12) hp10 | S31 (15, 5) hp6 MOVE N2 -> (15, 3) hp6 | relay0 captured by team1
+t114 | flux 14->14 | S31 (15, 3) hp6 MOVE S2 -> (15, 5) hp6 | B32 (7, 12) hp10 MOVE N1 -> (7, 11) hp10
+t115 | flux 14->14 | B32 (7, 11) hp10 MOVE N1 -> (7, 10) hp10 | S31 (15, 5) hp6 MOVE E1 -> (16, 5) hp6
+t116 | flux 14->14 | S31 (16, 5) hp6 MOVE W1 -> (15, 5) hp6 | B32 (7, 10) hp10 MOVE N1 -> (7, 9) hp10 | warden PULSE [[5, 5]]...; relay3 captured by team1
+t117 | flux 14->14 | S31 (15, 5) hp6 CAPTURE r1 -> (15, 5) hp6 | B32 (7, 9) hp10 MOVE W1 -> (6, 9) hp10 | relay1 captured by team2
+t118 | flux 14->14 | B32 (6, 9) hp10 MOVE W1 -> (5, 9) hp10 | S31 (15, 5) hp6 MOVE E1 -> (16, 5) hp6
+t119 | flux 14->12 | B32 (5, 9) hp10 ATTACK->11 -> (5, 9) hp10 | S31 (16, 5) hp6 MOVE S2 -> (16, 7) hp6 | relay2 captured by team3
+t120 | flux 12->11 | S31 (16, 7) hp6 MOVE N1 -> (16, 6) hp6 | B32 (5, 9) hp10 ATTACK->102 -> (5, 9) hp9 | B32 took {'HUNTER': 1}; relay0 captured by team0
+t121 | flux 11->9 | B32 (5, 9) hp9 ATTACK->102 -> (5, 9) hp8 | S31 (16, 6) hp6 MOVE S2 -> (16, 8) hp6 | B32 took {'HUNTER': 1}; warden CORRUPT [[14, 5]]...; relay1 captured by team3
+t122 | flux 9->9 | S31 (16, 8) hp6 MOVE S2 -> (16, 10) hp6 | B32 (5, 9) hp8 MOVE N1 -> (5, 8) hp8
+t123 | flux 9->10 | S31 (16, 10) hp6 MOVE S1 -> (16, 11) hp6 | B32 (5, 8) hp8 MOVE N1 -> (5, 7) hp8
+t124 | flux 10->10 | B32 (5, 7) hp8 MOVE N1 -> (5, 6) hp8 | S31 (16, 11) hp6 MOVE N1 -> (16, 10) hp6
+t125 | flux 10->9 | B32 (5, 6) hp8 CAPTURE r0 -> (5, 6) hp8 | S31 (16, 10) hp6 MOVE E1 -> (17, 10) hp6 | relay0 captured by team2
+t126 | flux 9->10 | B32 (5, 6) hp8 MOVE W1 -> (4, 6) hp8 | S31 (17, 10) hp6 MOVE W1 -> (16, 10) hp6 | relay3 captured by team0
+t127 | flux 10->10 | S31 (16, 10) hp6 MOVE N2 -> (16, 8) hp6 | B32 (4, 6) hp8 MOVE W1 -> (3, 6) hp8 | warden PULSE [[6, 11]]...
+t128 | flux 10->10 | S31 (16, 8) hp6 MOVE W2 -> (14, 8) hp6 | B32 (3, 6) hp8 MOVE S1 -> (3, 7) hp8 | warden SEAL [[10, 8]]...
+t129 | flux 10->11 | S31 (14, 8) hp6 MOVE N2 -> (14, 6) hp6 | B32 (3, 7) hp8 MOVE S1 -> (3, 8) hp8
+t130 | flux 11->11 | S31 (14, 6) hp6 MOVE S1 -> (14, 7) hp6 | B32 (3, 8) hp8 MOVE E1 -> (4, 8) hp8 | relay2 captured by team0
+t131 | flux 11->11 | S31 (14, 7) hp6 MOVE N1 -> (14, 6) hp6 | B32 (4, 8) hp8 MOVE S1 -> (4, 9) hp8
+t132 | flux 11->12 | B32 (4, 9) hp8 MOVE E1 -> (5, 9) hp8 | S31 (14, 6) hp6 MOVE S1 -> (14, 7) hp6
+t133 | flux 12->12 | S31 (14, 7) hp6 MOVE N1 -> (14, 6) hp6 | B32 (5, 9) hp8 MOVE E1 -> (6, 9) hp8
+t134 | flux 12->12 | B32 (6, 9) hp8 MOVE W1 -> (5, 9) hp8 | S31 (14, 6) hp6 MOVE S2 -> (14, 8) hp6
+t135 | flux 12->13 | S31 (14, 8) hp6 MOVE N2 -> (14, 6) hp6 | B32 (5, 9) hp8 MOVE S1 -> (5, 10) hp8
+t136 | flux 13->13 | S31 (14, 6) hp6 MOVE S1 -> (14, 7) hp6 | B32 (5, 10) hp8 MOVE S1 -> (5, 11) hp8
+t137 | flux 13->13 | S31 (14, 7) hp6 MOVE N1 -> (14, 6) hp6 | B32 (5, 11) hp8 MOVE S1 -> (5, 12) hp8
+t138 | flux 13->14 | B32 (5, 12) hp8 MOVE S1 -> (5, 13) hp8 | S31 (14, 6) hp6 MOVE S2 -> (14, 8) hp6 | warden PULSE [[7, 11]]...
+t139 | flux 14->14 | S31 (14, 8) hp6 MOVE N2 -> (14, 6) hp6 | B32 (5, 13) hp8 MOVE E1 -> (6, 13) hp8
+t140 | flux 14->14 | B32 (6, 13) hp8 MOVE S1 -> (6, 14) hp8 | S31 (14, 6) hp6 MOVE S1 -> (14, 7) hp6
+t141 | flux 14->14 | S31 (14, 7) hp6 MOVE S2 -> (14, 9) hp6 | B32 (6, 14) hp8 MOVE N1 -> (6, 13) hp8
+t142 | flux 14->14 | B32 (6, 13) hp8 MOVE N1 -> (6, 12) hp8 | S31 (14, 9) hp6 MOVE W1 -> (13, 9) hp6
+t143 | flux 14->14 | B32 (6, 12) hp8 MOVE E1 -> (7, 12) hp8 | S31 (13, 9) hp6 MOVE W2 -> (11, 9) hp6
+t144 | flux 14->14 | B32 (7, 12) hp8 MOVE N1 -> (7, 11) hp8 | S31 (11, 9) hp6 MOVE E1 -> (12, 9) hp6 | warden SEAL [[10, 9]]...
+t145 | flux 14->14 | S31 (12, 9) hp6 MOVE N1 -> (12, 8) hp6 | B32 (7, 11) hp8 MOVE S1 -> (7, 12) hp8
+t146 | flux 14->14 | S31 (12, 8) hp6 MOVE N1 -> (12, 7) hp6 | B32 (7, 12) hp8 MOVE N1 -> (7, 11) hp8
+t147 | flux 14->14 | S31 (12, 7) hp6 MOVE S1 -> (12, 8) hp6 | B32 (7, 11) hp8 MOVE S1 -> (7, 12) hp8 | warden HUNT [[12, 14]]...
+t148 | flux 14->14 | S31 (12, 8) hp6 MOVE N1 -> (12, 7) hp6 | B32 (7, 12) hp8 MOVE N1 -> (7, 11) hp8
+t149 | flux 14->14 | B32 (7, 11) hp8 MOVE S1 -> (7, 12) hp8 | S31 (12, 7) hp6 MOVE S1 -> (12, 8) hp6 | warden CORRUPT [[14, 5]]...
+t150 | flux 14->14 | B32 (7, 12) hp8 MOVE N1 -> (7, 11) hp8 | S31 (12, 8) hp6 MOVE N1 -> (12, 7) hp6 | HUNTER_SPAWN {'pos': [12, 14]}
+t151 | flux 14->14 | S31 (12, 7) hp6 MOVE S2 -> (12, 9) hp6 | B32 (7, 11) hp8 MOVE N1 -> (7, 11) hp8 | warden PULSE [[10, 11]]...
+t152 | flux 14->14 | B32 (7, 11) hp8 MOVE N1 -> (7, 11) hp8 | S31 (12, 9) hp6 MOVE W1 -> (11, 9) hp6
+t153 | flux 14->14 | B32 (7, 11) hp8 MOVE N1 -> (7, 11) hp8 | S31 (11, 9) hp6 MOVE E1 -> (12, 9) hp6
+t154 | flux 14->14 | B32 (7, 11) hp8 MOVE N1 -> (7, 10) hp8 | S31 (12, 9) hp6 MOVE W1 -> (11, 9) hp6
+t155 | flux 14->14 | S31 (11, 9) hp6 MOVE E1 -> (12, 9) hp6 | B32 (7, 10) hp8 MOVE N1 -> (7, 9) hp8
+t156 | flux 14->14 | B32 (7, 9) hp8 MOVE S1 -> (7, 10) hp8 | S31 (12, 9) hp6 MOVE W1 -> (11, 9) hp6
+t157 | flux 14->14 | S31 (11, 9) hp6 MOVE E1 -> (12, 9) hp6 | B32 (7, 10) hp8 MOVE N1 -> (7, 9) hp8
+t158 | flux 14->14 | S31 (12, 9) hp6 MOVE W1 -> (12, 9) hp6 | B32 (7, 9) hp8 MOVE S1 -> (7, 10) hp8 | warden PULSE [[7, 8]]...
+t159 | flux 14->14 | S31 (12, 9) hp6 MOVE S1 -> (12, 9) hp6 | B32 (7, 10) hp8 MOVE W1 -> (6, 10) hp6 | B32 took {'ZONE': 2}
+t160 | flux 14->14 | B32 (6, 10) hp6 MOVE E1 -> (7, 10) hp6 | S31 (12, 9) hp6 MOVE S1 -> (12, 10) hp6

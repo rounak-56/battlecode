@@ -1,0 +1,60 @@
+# Local agent data
+/.qoder/
+/.qrious/
+/AGENTS.md
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.venv/
+venv/
+ENV/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+*.egg-info/
+.eggs/
+
+# JavaScript build output and dependencies
+node_modules/
+dist/
+.vite/
+.vercel/
+*.tsbuildinfo
+
+# Local environment variables (keep example templates)
+.env
+.env.*
+!.env.example
+!.env.sample
+!**/.env.example
+!**/.env.sample
+
+# Logs, temporary files, and OS metadata
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor folders and swap files
+.idea/
+*.swp
+*.swo
+
+# Local reference recordings (large screen captures)
+/references/*.mp4
+
+# Generated arena match output
+/DEADLOCK_ARENA_LAB/results/

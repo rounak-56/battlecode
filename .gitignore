@@ -54,7 +54,7 @@ desktop.ini
 *.swo
 
 # Local reference recordings (large screen captures)
-/references/*.mp4
+/references/
 
 # Generated arena match output
 /DEADLOCK_ARENA_LAB/results/

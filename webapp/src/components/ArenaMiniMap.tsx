@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DUNGEON, SEAT_COLORS } from "../data/theme";
+import { SEAT_COLORS } from "../data/theme";
 import { fetchArenaLayout, type ArenaLayout } from "../lib/arenaParse";
 
 interface ArenaMiniMapProps {
@@ -35,12 +35,12 @@ export function ArenaMiniMap({ arenaId, className }: ArenaMiniMapProps) {
       role="img"
       aria-label={`Map preview for ${arenaId}`}
     >
-      <rect width={width} height={height} fill="#0f1218" />
+      <rect width={width} height={height} fill="#191209" />
       {layout ? (
         <>
           {[...layout.walls].map((key) => {
             const [x, y] = key.split(",").map(Number);
-            return <rect key={key} x={x + 0.06} y={y + 0.06} width={0.88} height={0.88} fill="#2a303b" />;
+            return <rect key={key} x={x + 0.06} y={y + 0.06} width={0.88} height={0.88} fill="#453629" />;
           })}
           {layout.relays.map((point, index) => (
             <rect
@@ -49,7 +49,7 @@ export function ArenaMiniMap({ arenaId, className }: ArenaMiniMapProps) {
               y={point.y + 0.33}
               width={0.34}
               height={0.34}
-              fill={DUNGEON.relay}
+              fill="#e6c06a"
               transform={`rotate(45 ${point.x + 0.5} ${point.y + 0.5})`}
             />
           ))}
@@ -60,7 +60,7 @@ export function ArenaMiniMap({ arenaId, className }: ArenaMiniMapProps) {
               cy={point.y + 0.5}
               r={0.2}
               fill="none"
-              stroke={DUNGEON.well}
+              stroke="#5fb6d9"
               strokeWidth={0.14}
             />
           ))}

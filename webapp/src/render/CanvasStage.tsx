@@ -4,6 +4,7 @@ import type { MatchEvent } from "../types/api";
 import type { Replay } from "../types/replay";
 import { drawDynamic } from "./dynamicLayer";
 import { Effects } from "./particles";
+import { createMetrics } from "./pixel";
 import { buildStaticLayer, type StaticInfo } from "./staticLayer";
 import { spawnTickEffects } from "./tickEffects";
 
@@ -55,18 +56,24 @@ export function CanvasStage({
     effects.clear();
 
     let staticInfo: StaticInfo | null = null;
+    let tile = 24;
 
     const resize = () => {
       const rect = wrapper.getBoundingClientRect();
       const nextCss = Math.max(200, Math.min(rect.width || 0, rect.height || 0));
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const px = Math.round(nextCss * dpr);
-      if (px === canvas.width && staticInfo) return;
-      canvas.width = px;
-      canvas.height = px;
+      const metrics = createMetrics(nextCss);
+      if (metrics.size === canvas.width && staticInfo) {
+        canvas.style.width = `${nextCss}px`;
+        canvas.style.height = `${nextCss}px`;
+        return;
+      }
+      canvas.width = metrics.size;
+      canvas.height = metrics.size;
       canvas.style.width = `${nextCss}px`;
       canvas.style.height = `${nextCss}px`;
-      staticInfo = buildStaticLayer(replay.map, px, seedFrom(replay.match_id));
+      ctx.imageSmoothingEnabled = false;
+      tile = metrics.tile;
+      staticInfo = buildStaticLayer(replay.map, metrics, seedFrom(replay.match_id));
     };
     resize();
 
@@ -118,14 +125,15 @@ export function CanvasStage({
 
       const size = canvas.width;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, size, size);
+      ctx.imageSmoothingEnabled = false;
+      ctx.fillStyle = "#0a0705";
+      ctx.fillRect(0, 0, size, size);
       if (staticInfo) {
         const shakePx = reducedMotion ? 0 : Math.min(size * 0.01, shake * size * 0.006);
-        const ox = shakePx > 0 ? (Math.random() - 0.5) * shakePx * 2 : 0;
-        const oy = shakePx > 0 ? (Math.random() - 0.5) * shakePx * 2 : 0;
-        const scale = size / 20;
+        const ox = shakePx > 0 ? Math.round(((Math.random() - 0.5) * shakePx * 2) / 2) * 2 : 0;
+        const oy = shakePx > 0 ? Math.round(((Math.random() - 0.5) * shakePx * 2) / 2) * 2 : 0;
         ctx.drawImage(staticInfo.canvas, ox, oy);
-        ctx.setTransform(scale, 0, 0, scale, ox, oy);
+        ctx.setTransform(tile, 0, 0, tile, ox, oy);
         drawDynamic(ctx, replay, tick, {
           time: now / 1000,
           reducedMotion,
@@ -168,7 +176,8 @@ export function CanvasStage({
         ref={canvasRef}
         role="img"
         aria-label={ariaLabel}
-        className="rounded-sm shadow-[0_18px_60px_rgba(0,0,0,0.55)]"
+        style={{ imageRendering: "pixelated" }}
+        className="shadow-[0_18px_60px_rgba(0,0,0,0.55)]"
       />
     </div>
   );

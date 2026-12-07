@@ -16,7 +16,7 @@ interface BoardCanvasProps {
 export function BoardCanvas(props: BoardCanvasProps) {
   return (
     <div className="mx-auto w-full max-w-[min(100%,calc(100dvh-15rem))]">
-      <div className="panel-inset aspect-square w-full overflow-hidden p-1 shadow-panel">
+      <div className="pixel-board aspect-square w-full overflow-hidden p-1.5">
         <CanvasStage {...props} />
       </div>
     </div>

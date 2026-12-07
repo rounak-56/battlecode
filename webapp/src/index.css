@@ -19,11 +19,13 @@ body,
 }
 
 body {
-  background-color: #08090c;
+  background-color: #0b0806;
   background-image:
-    radial-gradient(1200px 700px at 50% -10%, rgba(224, 168, 79, 0.07), transparent 60%),
-    radial-gradient(900px 500px at 10% 100%, rgba(182, 64, 60, 0.08), transparent 65%),
-    radial-gradient(900px 500px at 95% 90%, rgba(155, 111, 224, 0.06), transparent 60%);
+    radial-gradient(1200px 700px at 50% -10%, rgba(224, 168, 79, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 10% 100%, rgba(150, 55, 45, 0.1), transparent 65%),
+    radial-gradient(900px 500px at 95% 90%, rgba(120, 85, 190, 0.07), transparent 60%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='40'><rect width='80' height='40' fill='%230d0a07'/><path d='M0 20h80M0 0h80M40 0v20M0 0v20M20 20v20M60 20v20' stroke='%2318140e' stroke-width='2'/></svg>");
+  background-size: auto, auto, auto, 80px 40px;
   font-feature-settings: "ss01", "cv02";
 }
 
@@ -50,21 +52,37 @@ body::before {
   background: rgba(255, 255, 255, 0.02);
 }
 ::-webkit-scrollbar-thumb {
-  background: #232936;
-  border-radius: 999px;
-  border: 2px solid #08090c;
+  background: #4a3a24;
+  border-radius: 0;
+  border: 2px solid #0b0806;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #333c4d;
+  background: #6a532f;
 }
 
 @layer components {
   .panel {
-    @apply rounded-xl border border-white/10 bg-dungeon-900/80 shadow-panel backdrop-blur-sm;
+    @apply rounded-sm border-2 border-black/70 bg-dungeon-900/85;
+    box-shadow:
+      0 0 0 1px rgba(215, 168, 74, 0.16),
+      0 6px 0 rgba(0, 0, 0, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
   .panel-inset {
-    @apply rounded-lg border border-white/5 bg-black/25;
+    @apply rounded-[3px] border border-black/60 bg-black/35;
+    box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.45);
+  }
+
+  .pixel-board {
+    border: 4px solid #060403;
+    background: #0a0705;
+    box-shadow:
+      0 0 0 2px #2b2219,
+      0 0 0 4px rgba(215, 168, 74, 0.3),
+      0 0 0 5px #060403,
+      0 22px 60px rgba(0, 0, 0, 0.65);
+    image-rendering: pixelated;
   }
 
   .label {
@@ -72,11 +90,26 @@ body::before {
   }
 
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 rounded-md border border-white/10 bg-dungeon-800 px-3 py-2 font-display text-[11px] uppercase tracking-[0.12em] text-parchment transition-colors;
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-[2px] border-2 border-black/80 bg-dungeon-800 px-3 py-2 font-display text-[11px] uppercase tracking-[0.12em] text-parchment;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 3px 0 #060403;
+    transition:
+      transform 80ms ease,
+      box-shadow 80ms ease,
+      background-color 120ms ease,
+      border-color 120ms ease;
   }
 
   .btn:hover {
     @apply border-ember/40 bg-dungeon-700 text-parchment-bright;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 0 0 #060403;
   }
 
   .btn:focus-visible {
@@ -85,15 +118,22 @@ body::before {
   }
 
   .btn-primary {
-    @apply border-ember/50 bg-gradient-to-b from-ember/25 to-ember/10 text-parchment-bright shadow-glow;
+    @apply border-black/80 text-[#1a1207];
+    background: linear-gradient(180deg, #f0c46a 0%, #d9a044 45%, #a87428 100%);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 3px 0 #5a3a10,
+      0 0 24px rgba(224, 168, 79, 0.2);
   }
 
   .btn-primary:hover:not(:disabled) {
-    @apply from-ember/40 to-ember/20;
+    background: linear-gradient(180deg, #ffd77e 0%, #e5ad50 45%, #b47f2e 100%);
   }
 
   .btn:disabled {
-    @apply cursor-not-allowed opacity-40 shadow-none;
+    @apply cursor-not-allowed opacity-40;
+    box-shadow: none;
   }
 
   .seat-border-0 {
@@ -108,6 +148,11 @@ body::before {
   .seat-border-3 {
     border-color: color-mix(in srgb, var(--seat-3) 55%, transparent);
   }
+}
+
+h1,
+h2 {
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
 }
 
 @keyframes emberRise {

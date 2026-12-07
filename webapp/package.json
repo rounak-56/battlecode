@@ -4,9 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently -k -n api,web -c magenta,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:web": "vite",
     "dev:api": "python3 scripts/dev_api.py",
-    "dev:all": "concurrently -k -n api,web -c magenta,cyan \"npm:dev:api\" \"npm:dev\"",
+    "dev:all": "npm run dev",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",

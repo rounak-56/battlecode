@@ -1,3 +1,5 @@
+import { pixelLine, pixelRect, pixelRing, snapArt } from "./pixel";
+
 type EffectKind =
   | "slash"
   | "spark"
@@ -27,6 +29,7 @@ interface Effect {
 }
 
 const MAX_EFFECTS = 420;
+const PX = 1 / 16;
 
 export class Effects {
   private items: Effect[] = [];
@@ -142,7 +145,7 @@ export class Effects {
       kind: "ember",
       x,
       y,
-      color: "#e0a84f",
+      color: "#e8a13c",
       maxLife: 2.4 + Math.random() * 1.6,
       size: 0.018 + Math.random() * 0.014,
       vx: (Math.random() - 0.5) * 0.18,
@@ -167,94 +170,90 @@ export class Effects {
   }
 
   draw(ctx: CanvasRenderingContext2D): void {
+    ctx.imageSmoothingEnabled = false;
     for (const item of this.items) {
       const t = Math.max(0, item.life / item.maxLife);
       ctx.save();
       ctx.globalAlpha = Math.min(1, t * 1.4);
 
       if (item.kind === "slash") {
-        const mx = (item.x + item.x2) / 2;
-        const my = (item.y + item.y2) / 2;
+        const midX = (item.x + item.x2) / 2;
+        const midY = (item.y + item.y2) / 2;
         const dx = item.x2 - item.x;
         const dy = item.y2 - item.y;
         const norm = Math.hypot(dx, dy) || 1;
-        const cx = mx - (dy / norm) * item.curve;
-        const cy = my + (dx / norm) * item.curve;
-        ctx.lineCap = "round";
-        ctx.strokeStyle = item.color;
-        ctx.globalAlpha = t * 0.85;
-        ctx.lineWidth = item.size;
-        ctx.beginPath();
-        ctx.moveTo(item.x, item.y);
-        ctx.quadraticCurveTo(cx, cy, item.x2, item.y2);
-        ctx.stroke();
-        ctx.strokeStyle = "rgba(255,248,230,0.9)";
-        ctx.lineWidth = item.size * 0.32;
-        ctx.stroke();
+        const cx = midX - (dy / norm) * item.curve;
+        const cy = midY + (dx / norm) * item.curve;
+        const samples = 16;
+        for (let i = 0; i <= samples; i += 1) {
+          const u = i / samples;
+          const v = 1 - u;
+          const x = v * v * item.x + 2 * v * u * cx + u * u * item.x2;
+          const y = v * v * item.y + 2 * v * u * cy + u * u * item.y2;
+          const lean = Math.abs(u - 0.5) * 2;
+          const size = lean > 0.75 ? PX : PX * 2;
+          ctx.globalAlpha = t * (0.9 - lean * 0.4);
+          pixelRect(ctx, item.color, x, y, size, size);
+        }
+        ctx.globalAlpha = t * 0.9;
+        for (let i = 2; i <= samples - 2; i += 2) {
+          const u = i / samples;
+          const v = 1 - u;
+          const x = v * v * item.x + 2 * v * u * cx + u * u * item.x2;
+          const y = v * v * item.y + 2 * v * u * cy + u * u * item.y2;
+          pixelRect(ctx, "#fff6e2", x, y, PX, PX);
+        }
       } else if (item.kind === "spark") {
-        ctx.fillStyle = item.color;
-        ctx.beginPath();
-        ctx.arc(item.x, item.y, item.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = item.color;
-        ctx.lineWidth = item.size * 0.4;
-        ctx.beginPath();
-        ctx.moveTo(item.x, item.y);
-        ctx.lineTo(item.x - item.vx * 0.035, item.y - item.vy * 0.035);
-        ctx.stroke();
+        pixelLine(ctx, item.color, item.x, item.y, item.x - item.vx * 0.05, item.y - item.vy * 0.05, PX);
+        pixelRect(ctx, item.color, item.x, item.y, PX * 2, PX * 2);
       } else if (item.kind === "ring") {
         const radius = 0.08 + (1 - t) * item.size;
-        ctx.strokeStyle = item.color;
-        ctx.lineWidth = 0.06 * t + 0.012;
-        ctx.beginPath();
-        ctx.arc(item.x, item.y, radius, 0, Math.PI * 2);
-        ctx.stroke();
+        pixelRing(ctx, item.color, item.x, item.y, radius, {
+          gap: 2,
+          offset: Math.floor(item.rot * 2),
+        });
       } else if (item.kind === "text") {
         ctx.font = `700 ${item.size}px Silkscreen, monospace`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.lineWidth = 0.06;
-        ctx.strokeStyle = "rgba(8,9,12,0.9)";
-        ctx.strokeText(item.text, item.x, item.y - 0.3);
+        const x = snapArt(item.x);
+        const y = snapArt(item.y - 0.3);
+        ctx.fillStyle = "#0a0705";
+        ctx.fillText(item.text, x + PX * 2, y + PX * 2);
+        ctx.lineWidth = PX * 3;
+        ctx.strokeStyle = "#0a0705";
+        ctx.strokeText(item.text, x, y);
         ctx.fillStyle = item.color;
-        ctx.fillText(item.text, item.x, item.y - 0.3);
+        ctx.fillText(item.text, x, y);
       } else if (item.kind === "ash") {
-        ctx.fillStyle = item.color;
-        ctx.fillRect(item.x, item.y, item.size, item.size);
+        pixelRect(ctx, item.color, item.x, item.y, PX * 2, PX * 2);
       } else if (item.kind === "beam") {
-        ctx.lineCap = "round";
-        ctx.strokeStyle = item.color;
-        ctx.globalAlpha = t * 0.22;
-        ctx.lineWidth = 0.16;
-        ctx.beginPath();
-        ctx.moveTo(item.x, item.y);
-        ctx.lineTo(item.x2, item.y2);
-        ctx.stroke();
+        ctx.globalAlpha = t * 0.2;
+        pixelLine(ctx, item.color, item.x, item.y, item.x2, item.y2, PX * 4);
         ctx.globalAlpha = t * 0.9;
-        ctx.lineWidth = 0.035;
-        ctx.strokeStyle = "#fff6dd";
-        ctx.stroke();
+        pixelLine(ctx, item.color, item.x, item.y, item.x2, item.y2, PX * 2);
+        pixelLine(ctx, "#fff6dd", item.x, item.y, item.x2, item.y2, PX);
       } else if (item.kind === "portal") {
-        ctx.strokeStyle = item.color;
-        ctx.lineWidth = 0.04;
         for (let i = 0; i < 2; i += 1) {
-          ctx.beginPath();
-          ctx.arc(item.x, item.y, item.size * (0.7 + i * 0.35), item.rot + i, item.rot + i + Math.PI * 1.25);
-          ctx.stroke();
+          pixelRing(ctx, item.color, item.x, item.y, item.size * (0.7 + i * 0.35), {
+            gap: 2,
+            offset: Math.floor(item.rot * 4) + i * 3,
+          });
         }
       } else if (item.kind === "rune") {
-        ctx.fillStyle = item.color;
-        ctx.globalAlpha = t * 0.32;
-        ctx.fillRect(item.x - item.size / 2, item.y - item.size / 2, item.size, item.size);
+        const half = item.size / 2;
+        ctx.globalAlpha = t * 0.28;
+        pixelRect(ctx, item.color, item.x - half, item.y - half, item.size, item.size);
         ctx.globalAlpha = t * 0.95;
-        ctx.strokeStyle = item.color;
-        ctx.lineWidth = 0.035;
-        ctx.strokeRect(item.x - item.size / 2, item.y - item.size / 2, item.size, item.size);
+        const x0 = item.x - half;
+        const y0 = item.y - half;
+        pixelRect(ctx, item.color, x0, y0, item.size, PX);
+        pixelRect(ctx, item.color, x0, y0 + item.size - PX, item.size, PX);
+        pixelRect(ctx, item.color, x0, y0, PX, item.size);
+        pixelRect(ctx, item.color, x0 + item.size - PX, y0, PX, item.size);
+        pixelRect(ctx, item.color, item.x - PX, item.y - PX, PX * 2, PX * 2);
       } else if (item.kind === "ember") {
-        ctx.fillStyle = item.color;
-        ctx.beginPath();
-        ctx.arc(item.x, item.y, item.size, 0, Math.PI * 2);
-        ctx.fill();
+        pixelRect(ctx, item.color, item.x, item.y, PX, PX);
       }
 
       ctx.restore();

@@ -23,16 +23,17 @@ Requirements: Node 20+, Python 3.14 (the harness was developed on 3.14; the depl
 ```bash
 cd webapp
 npm install
-npm run dev:all        # Vite on :5173 + stdlib dev API on :8000
+npm run dev            # Vite + stdlib dev API
 ```
 
-Or in two terminals: `npm run dev` and `npm run dev:api`. Vite proxies `/api` to `127.0.0.1:8000`.
+Keep that terminal running while you use the app; press `Ctrl+C` to stop both services. If you only start the web page with `npm run dev:web`, start the API separately in another terminal with `npm run dev:api`. Vite proxies `/api` to `127.0.0.1:8000`.
 
 | Script | Purpose |
 |---|---|
-| `npm run dev` | Vite dev server |
+| `npm run dev` | Start both local services (recommended) |
+| `npm run dev:web` | Vite dev server only |
 | `npm run dev:api` | Local HTTP wrapper around the Python function (`scripts/dev_api.py`) |
-| `npm run dev:all` | Both, via `concurrently` |
+| `npm run dev:all` | Alias for `npm run dev` |
 | `npm run build` | `tsc --noEmit` + production build to `dist/` |
 | `npm test` | Vitest (arena parsing, playback math) |
 

@@ -239,6 +239,13 @@ h2 {
   -webkit-user-drag: none;
 }
 
+/* On tall screens, bias the crop upward so the logo clears the knight's sword. */
+@media (orientation: portrait) {
+  .boot-art {
+    object-position: center 30%;
+  }
+}
+
 .boot-logo {
   position: absolute;
   top: clamp(18px, 5vh, 64px);

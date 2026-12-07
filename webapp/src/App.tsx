@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ARENA_BY_ID, ARENAS } from "./data/arenas";
 import { FIGHTERS } from "./data/fighters";
+import { BootLoadingScreen } from "./components/BootLoadingScreen";
 import { LoadingCurtain } from "./components/LoadingCurtain";
 import { MatchView } from "./components/MatchView";
 import { SetupScreen, type SetupState } from "./components/SetupScreen";
@@ -28,6 +29,7 @@ function defaultSetup(): SetupState {
 type Phase = "setup" | "simulating" | "playback";
 
 export default function App() {
+  const [booting, setBooting] = useState(true);
   const [setup, setSetup] = useState<SetupState>(defaultSetup);
   const [phase, setPhase] = useState<Phase>("setup");
   const [response, setResponse] = useState<SimResponse | null>(null);
@@ -89,6 +91,8 @@ export default function App() {
 
   return (
     <>
+      {booting ? <BootLoadingScreen onComplete={() => setBooting(false)} /> : null}
+
       {phase === "setup" ? (
         <SetupScreen state={setup} onChange={setSetup} error={error} onRun={() => void run(setup)} />
       ) : null}
